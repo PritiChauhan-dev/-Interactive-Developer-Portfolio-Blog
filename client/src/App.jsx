@@ -27,6 +27,7 @@ function App() {
       </header>
 
       <main>
+        
         {/* HERO */}
         <section className="hero-section" id="home">
           <div className="hero-content">
@@ -146,52 +147,168 @@ function App() {
           </div>
         </section>
 
+        
         {/* PROJECTS */}
-        <section className="placeholder-section" id="work">
-          <span>02 / SELECTED WORK</span>
-          <h2>Ideas transformed into reality.</h2>
-          <p>Explore our creative projects and digital solutions.</p>
+        <section className="projects-section" id="work">
+          <div className="section-label">
+            <span>02 / SELECTED WORK</span>
+            <span>WHAT WE CREATE</span>
+          </div>
 
-          <div className="data-grid">
-            {projects.map((project) => (
-              <article className="data-card" key={project.id}>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <p>
-                  <strong>Technologies:</strong>{' '}
-                  {project.technologies.join(', ')}
-                </p>
+          <div className="projects-heading">
+            <div>
+              <p className="projects-eyebrow">OUR CREATIVE PORTFOLIO</p>
+              <h2>
+                Ideas transformed
+                <br />
+                into <span>reality.</span>
+              </h2>
+            </div>
+
+            <p className="projects-intro">
+              A collection of digital experiences, creative ideas
+              and solutions built with purpose.
+            </p>
+          </div>
+
+          <div className="projects-grid">
+            {projects.map((project, index) => (
+              <article className="project-card" key={project.id}>
+                <div className="project-card-top">
+                  <span>PROJECT / 0{index + 1}</span>
+                  <span className="project-arrow">↗</span>
+                </div>
+
+                <div className="project-card-content">
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                </div>
+
+                <div className="project-tech">
+                  {project.technologies.map((tech, techIndex) => (
+                    <span key={techIndex}>{tech}</span>
+                  ))}
+                </div>
               </article>
             ))}
           </div>
         </section>
 
+
+        
         {/* BLOG */}
-        <section className="placeholder-section" id="blog">
-          <span>03 / OUR JOURNAL</span>
-          <h2>Thoughts, ideas & technology.</h2>
-          <p>Knowledge, experiences and insights from our team.</p>
+        <section className="blog-section" id="blog">
+          <div className="section-label">
+            <span>03 / OUR JOURNAL</span>
+            <span>THOUGHTS & PERSPECTIVES</span>
+          </div>
 
-          <div className="data-grid">
-            {blogArticles.map((article) => (
-              <article className="data-card" key={article.id}>
-                <p className="card-category">{article.category}</p>
-                <h3>{article.title}</h3>
-                <p>{article.excerpt}</p>
+          <div className="blog-heading">
+            <div>
+              <p className="blog-eyebrow">INSIDE THE NEXORA MIND</p>
+              <h2>
+                Thoughts, ideas
+                <br />
+                & <span>technology.</span>
+              </h2>
+            </div>
+
+            <p className="blog-intro">
+              Exploring the latest in development, technology
+              and creative thinking through our team's experiences.
+            </p>
+          </div>
+
+          <div className="blog-grid">
+            {blogArticles.map((article, index) => (
+              <article className="blog-card" key={article.id}>
+                <div className="blog-card-top">
+                  <span>{article.category}</span>
+                  <span className="blog-number">0{index + 1}</span>
+                </div>
+
+                <div className="blog-card-content">
+                  <h3>{article.title}</h3>
+                  <p>{article.excerpt}</p>
+                </div>
+
+                <div className="blog-card-footer">
+                  <span>NEXORA JOURNAL</span>
+                  <span className="blog-card-arrow">↗</span>
+                </div>
               </article>
             ))}
           </div>
         </section>
 
+        
         {/* CONTACT */}
-        <section className="placeholder-section" id="contact">
-          <span>04 / GET IN TOUCH</span>
-          <h2>Have an idea? Let's build it.</h2>
+        <section className="contact-section" id="contact">
+          <div className="section-label">
+            <span>04 / GET IN TOUCH</span>
+            <span>LET'S CONNECT</span>
+          </div>
 
-          <a href="mailto:hello@example.com" className="primary-btn">
-            Start a Conversation ↗
-          </a>
+          <div className="contact-content">
+            <div className="contact-left">
+              <p className="contact-eyebrow">HAVE A PROJECT IN MIND?</p>
+
+              <h2>
+                Let's create
+                <br />
+                something <span>remarkable.</span>
+              </h2>
+
+              <p className="contact-description">
+                Have an idea, a project or just want to connect?
+                We'd love to hear from you. Let's turn your vision
+                into something meaningful.
+              </p>
+
+              <a
+                href="mailto:hello@example.com"
+                className="contact-email"
+              >
+                hello@example.com ↗
+              </a>
+            </div>
+
+            <div className="contact-right">
+              <div className="contact-info">
+                <span>01</span>
+                <div>
+                  <h3>Start a Conversation</h3>
+                  <p>Tell us about your idea or project.</p>
+                </div>
+                <a href="mailto:hello@example.com">↗</a>
+              </div>
+
+              <div className="contact-info">
+                <span>02</span>
+                <div>
+                  <h3>Explore Our Work</h3>
+                  <p>Discover our projects and capabilities.</p>
+                </div>
+                <a href="#work">↗</a>
+              </div>
+
+              <div className="contact-info">
+                <span>03</span>
+                <div>
+                  <h3>Meet Our Team</h3>
+                  <p>Get to know the people behind NEXORA.</p>
+                </div>
+                <a href="#about">↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="contact-bottom">
+            <span>GOOD IDEAS START WITH A CONVERSATION.</span>
+            <span>WE'RE READY WHEN YOU ARE ↗</span>
+          </div>
         </section>
+
       </main>
 
       {/* FOOTER */}
