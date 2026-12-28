@@ -10,12 +10,17 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [selectedProject, setSelectedProject] = useState(null)
 
+  const categories = [
+    'All',
+    ...new Set(projects.map((project) => project.category))
+  ]
+
   const filteredProjects =
     selectedCategory === 'All'
       ? projects
       : projects.filter(
-        (project) => project.category === selectedCategory
-      )
+          (project) => project.category === selectedCategory
+        )
 
   return (
     <>
@@ -50,13 +55,28 @@ function App() {
               IDEAS. CODE. EXPERIENCES.
             </p>
 
-            <h1>
-              We build digital
-              <br />
-              experiences with
-              <br />
-              <span>purpose & passion.</span>
-            </h1>
+            <div className="hero-title-row">
+              <h1>
+                We build digital
+                <br />
+                experiences with
+                <br />
+                <span>purpose & passion.</span>
+              </h1>
+
+              {/* COMPACT MOBILE ARTWORK */}
+              <div className="hero-mobile-art">
+                <div className="art-glow"></div>
+                <div className="art-ring ring-one"></div>
+                <div className="art-ring ring-two"></div>
+
+                <div className="art-core">
+                  <div className="core-shape"></div>
+                </div>
+
+                <div className="art-orbit-dot"></div>
+              </div>
+            </div>
 
             <p className="hero-description">
               We are a creative team passionate about designing
@@ -96,7 +116,7 @@ function App() {
             </div>
           </div>
 
-          {/* HERO VISUAL */}
+          {/* HERO DIGITAL ARTWORK */}
           <div className="hero-visual">
             <div className="visual-top">
               <span>INDEPENDENT DIGITAL STUDIO</span>
@@ -104,9 +124,24 @@ function App() {
             </div>
 
             <div className="visual-center">
-              <div className="visual-orbit orbit-one"></div>
-              <div className="visual-orbit orbit-two"></div>
-              <div className="visual-monogram">N.</div>
+              <div className="art-glow"></div>
+
+              <div className="art-ring ring-one"></div>
+              <div className="art-ring ring-two"></div>
+
+              <div className="art-core">
+                <div className="core-shape"></div>
+              </div>
+
+              <div className="art-orbit-dot"></div>
+
+              <div className="art-caption caption-one">
+                DESIGN
+              </div>
+
+              <div className="art-caption caption-two">
+                TECHNOLOGY
+              </div>
             </div>
 
             <div className="visual-bottom">
@@ -193,15 +228,16 @@ function App() {
             </p>
           </div>
 
-          {/* FILTER BUTTONS */}
+          {/* PROJECT CATEGORY FILTERS */}
           <div className="project-filters">
-            {['All', 'Full-Stack', 'Web', 'UI'].map((category) => (
+            {categories.map((category) => (
               <button
                 key={category}
-                onClick={() => setSelectedCategory(category)}
+                type="button"
                 className={
                   selectedCategory === category ? 'active' : ''
                 }
+                onClick={() => setSelectedCategory(category)}
               >
                 {category}
               </button>
@@ -210,7 +246,7 @@ function App() {
 
           {/* PROJECT CARDS */}
           <div className="projects-grid">
-            {filteredProjects.map((project) => (
+            {filteredProjects.map((project, index) => (
               <article className="project-card" key={project.id}>
                 <div className="project-card-top">
                   <span className="project-category">
@@ -218,7 +254,7 @@ function App() {
                   </span>
 
                   <span className="project-number">
-                    0{project.id}
+                    {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
 
@@ -237,6 +273,7 @@ function App() {
                 </div>
 
                 <button
+                  type="button"
                   className="project-details-btn"
                   onClick={() => setSelectedProject(project)}
                 >
@@ -244,6 +281,12 @@ function App() {
                 </button>
               </article>
             ))}
+
+            {filteredProjects.length === 0 && (
+              <p className="empty-projects">
+                No projects available in this category.
+              </p>
+            )}
           </div>
         </section>
 
@@ -278,8 +321,9 @@ function App() {
               <article className="blog-card" key={article.id}>
                 <div className="blog-card-top">
                   <span>{article.category}</span>
+
                   <span className="blog-number">
-                    0{index + 1}
+                    {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
 
@@ -388,8 +432,10 @@ function App() {
               onClick={(event) => event.stopPropagation()}
             >
               <button
+                type="button"
                 className="modal-close"
                 onClick={() => setSelectedProject(null)}
+                aria-label="Close project details"
               >
                 ×
               </button>
@@ -434,6 +480,7 @@ function App() {
               </div>
 
               <button
+                type="button"
                 className="project-details-btn"
                 onClick={() => setSelectedProject(null)}
               >

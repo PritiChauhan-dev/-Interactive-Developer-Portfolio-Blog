@@ -1096,6 +1096,7 @@ a {
   }
 }
 
+
 @media (prefers-reduced-motion: reduce) {
 
   *,
@@ -1105,3 +1106,415 @@ a {
     scroll-behavior: auto !important;
   }
 }
+/* NEXORA ABSTRACT BRAND EMBLEM */
+
+.visual-emblem {
+  width: 150px;
+  height: 150px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 25px rgba(185, 167, 255, 0.3));
+}
+
+.emblem-core {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #e5dcff, #9273ed);
+  transform: rotate(45deg);
+  border-radius: 10px;
+  box-shadow: 0 0 45px rgba(185, 167, 255, 0.5);
+  animation: emblem-pulse 3s ease-in-out infinite;
+}
+
+.emblem-ray {
+  position: absolute;
+  width: 54px;
+  height: 10px;
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  opacity: 0.8;
+}
+
+.ray-top {
+  top: 12px;
+  transform: rotate(45deg);
+}
+
+.ray-right {
+  right: 12px;
+  transform: rotate(135deg);
+}
+
+.ray-bottom {
+  bottom: 12px;
+  transform: rotate(45deg);
+}
+
+.ray-left {
+  left: 12px;
+  transform: rotate(135deg);
+}
+
+.emblem-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e5dcff;
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.dot-one { top: 0; left: 50%; }
+.dot-two { right: 0; top: 50%; }
+.dot-three { bottom: 0; left: 50%; }
+.dot-four { left: 0; top: 50%; }
+
+@keyframes emblem-pulse {
+  0%, 100% {
+    transform: rotate(45deg) scale(1);
+  }
+  50% {
+    transform: rotate(135deg) scale(1.12);
+  }
+}
+
+@media (max-width: 600px) {
+  .visual-emblem {
+    transform: scale(0.85);
+  }
+}
+
+/* FUTURISTIC DIGITAL ARTWORK */
+
+.visual-center {
+  width: 320px;
+  height: 320px;
+}
+
+.visual-orbit {
+  display: none;
+}
+
+.art-glow {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  background: #9273ed;
+  filter: blur(90px);
+  opacity: 0.35;
+  border-radius: 50%;
+}
+
+.art-ring {
+  position: absolute;
+  border: 1px solid rgba(185, 167, 255, 0.4);
+  border-radius: 50%;
+}
+
+.ring-one {
+  width: 220px;
+  height: 220px;
+  transform: rotateX(65deg) rotate(-35deg);
+  animation: artRotate 12s linear infinite;
+}
+
+.ring-two {
+  width: 165px;
+  height: 165px;
+  transform: rotateX(65deg) rotate(35deg);
+  border-style: dashed;
+  animation: artRotate 16s linear infinite reverse;
+}
+
+.art-core {
+  width: 105px;
+  height: 105px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #d9ccff, #8c70e8 55%, #493477);
+  border-radius: 28px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 65px rgba(185, 167, 255, 0.45);
+  animation: coreFloat 4s ease-in-out infinite;
+}
+
+.core-shape {
+  width: 45px;
+  height: 45px;
+  border: 2px solid rgba(255,255,255,0.8);
+  border-radius: 12px;
+}
+
+.art-orbit-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e7deff;
+  box-shadow: 0 0 20px #b9a7ff;
+  top: 45px;
+  right: 48px;
+}
+
+.art-caption {
+  position: absolute;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.caption-one {
+  left: 5px;
+  top: 75px;
+}
+
+.caption-two {
+  right: 0;
+  bottom: 65px;
+}
+
+@keyframes artRotate {
+  to { transform: rotateX(65deg) rotate(325deg); }
+}
+
+@keyframes coreFloat {
+  50% { transform: rotate(55deg) translateY(-10px); }
+}
+
+@media (max-width: 600px) {
+  .visual-center {
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+}
+
+/* MOBILE NAVBAR */
+
+@media (max-width: 600px) {
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 5%;
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-cta {
+    margin-left: auto;
+    padding: 9px 13px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+}
+
+/* MOBILE HERO ARTWORK POSITION */
+
+.hero-mobile-art {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .hero-section {
+    position: relative;
+    display: block;
+    padding: 35px 5% 65px;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero-mobile-art {
+    display: block;
+    position: relative;
+    width: 100px;
+    height: 115px;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+
+  .hero-title-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 100px;
+    align-items: center;
+    gap: 5px;
+    margin-top: 15px;
+  }
+
+  .hero-title-row h1 {
+    font-size: clamp(29px, 7vw, 39px);
+    line-height: 1.13;
+    letter-spacing: -1.8px;
+    min-width: 0;
+  }
+
+  .hero-mobile-art .art-glow {
+    width: 65px;
+    height: 65px;
+    filter: blur(30px);
+    top: 25px;
+    left: 18px;
+  }
+
+  .hero-mobile-art .art-ring {
+    top: 50%;
+    left: 50%;
+    width: 85px;
+    height: 42px;
+    transform: translate(-50%, -50%) rotate(-25deg);
+  }
+
+  .hero-mobile-art .ring-two {
+    width: 65px;
+    height: 90px;
+    transform: translate(-50%, -50%) rotate(25deg);
+  }
+
+  .hero-mobile-art .art-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    animation: mobileCoreFloat 4s ease-in-out infinite;
+  }
+
+  .hero-mobile-art .core-shape {
+    width: 19px;
+    height: 19px;
+    border-radius: 6px;
+  }
+
+  .hero-mobile-art .art-orbit-dot {
+    width: 7px;
+    height: 7px;
+    top: 12px;
+    right: 10px;
+  }
+
+  /* Hide the large desktop artwork on mobile */
+  .hero-visual {
+    display: none;
+  }
+
+  .hero-description {
+    margin-top: 25px;
+  }
+
+  .hero-footer {
+    position: static;
+    margin-top: 45px;
+  }
+}
+
+@keyframes mobileCoreFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  50% {
+    transform: translate(-50%, -58%) rotate(65deg);
+  }
+}
+@media (max-width: 600px) {
+  .hero-mobile-art {
+    transform: scale(0.78);
+    transform-origin: center;
+  }
+
+  .hero-title-row {
+    grid-template-columns: minmax(0, 1fr) 85px;
+    gap: 2px;
+  }
+}
+
+
+/* PROJECT CATEGORY FILTER */
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 35px 0 25px;
+}
+
+.project-filters button {
+  padding: 11px 20px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.project-filters button:hover,
+.project-filters button.active {
+  color: var(--dark);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 500px) {
+  .project-filters {
+    gap: 8px;
+  }
+
+  .project-filters button {
+    padding: 9px 14px;
+  }
+}
+
+/* PROJECT CATEGORY FILTERS */
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 35px 0 25px;
+}
+
+.project-filters button {
+  padding: 11px 20px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.project-filters button:hover,
+.project-filters button.active {
+  color: var(--dark);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.empty-projects {
+  color: var(--muted);
+  padding: 25px 0;
+}
+
+@media (max-width: 500px) {
+  .project-filters {
+    gap: 8px;
+  }
+
+  .project-filters button {
+    padding: 9px 14px;
+    font-size: 10px;
+  }
+}
+
