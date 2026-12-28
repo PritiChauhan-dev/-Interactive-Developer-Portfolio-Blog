@@ -10,7 +10,7 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [selectedProject, setSelectedProject] = useState(null)
   const [selectedArticle, setSelectedArticle] = useState(null)
-
+  const [activeProfileTab, setActiveProfileTab] = useState('Skills')
 
   const categories = [
     'All',
@@ -21,8 +21,8 @@ function App() {
     selectedCategory === 'All'
       ? projects
       : projects.filter(
-          (project) => project.category === selectedCategory
-        )
+        (project) => project.category === selectedCategory
+      )
 
   return (
     <>
@@ -190,498 +190,530 @@ function App() {
             </div>
           </div>
 
-         
-{/* SKILLS PROFICIENCY */}
-<div className="skills-area">
-  <div className="skills-heading">
-    <p className="projects-eyebrow">OUR EXPERTISE</p>
-    <h3>
-      Skills that bring
-      <br />
-      <span>ideas to life.</span>
-    </h3>
-    <p>
-      Technologies and tools our team uses to create
-      meaningful digital experiences.
-    </p>
-  </div>
+          {/* INTERACTIVE PROFILE TABS */}
+          <div className="profile-tabs-section">
 
-  <div className="skills-progress-grid">
-    {skills.map((skill) => (
-      <div className="skill-progress-card" key={skill.id}>
-        <div className="skill-progress-info">
-          <div>
-            <h4>{skill.name}</h4>
-            <span>{skill.category}</span>
-          </div>
+            {/* TAB NAVIGATION */}
+            <div className="profile-tabs">
+              <button
+                className={activeProfileTab === 'Skills' ? 'active' : ''}
+                onClick={() => setActiveProfileTab('Skills')}
+              >
+                Technical Skills
+              </button>
 
-          <strong>{skill.level}%</strong>
-        </div>
+              <button
+                className={activeProfileTab === 'Education' ? 'active' : ''}
+                onClick={() => setActiveProfileTab('Education')}
+              >
+                Education
+              </button>
 
-        <div
-          className="skill-progress-track"
-          role="progressbar"
-          aria-label={`${skill.name} proficiency`}
-          aria-valuenow={skill.level}
-          aria-valuemin="0"
-          aria-valuemax="100"
-        >
-          <div
-            className="skill-progress-fill"
-            style={{ width: `${skill.level}%` }}
-          ></div>
-        </div>
-      </div>
-    ))}
-  </div>
-</div>
-
-{/* EDUCATION TIMELINE */}
-<div className="education-area">
-  <div className="education-heading">
-    <p className="projects-eyebrow">OUR LEARNING JOURNEY</p>
-    <h3>
-      Education & <span>Growth.</span>
-    </h3>
-    <p>
-      A continuous journey of learning, collaboration
-      and building practical experience.
-    </p>
-  </div>
-
-  <div className="education-timeline">
-    <article className="timeline-item">
-      <span className="timeline-marker"></span>
-      <div className="timeline-content">
-        <span className="timeline-label">01 / FOUNDATION</span>
-        <h4>Academic Foundation</h4>
-        <p>
-          Building a strong foundation in computer science,
-          programming concepts and problem-solving.
-        </p>
-      </div>
-    </article>
-
-    <article className="timeline-item">
-      <span className="timeline-marker"></span>
-      <div className="timeline-content">
-        <span className="timeline-label">02 / DEVELOPMENT</span>
-        <h4>Web Development Learning</h4>
-        <p>
-          Exploring frontend technologies, responsive design,
-          modern frameworks and database fundamentals.
-        </p>
-      </div>
-    </article>
-
-    <article className="timeline-item">
-      <span className="timeline-marker"></span>
-      <div className="timeline-content">
-        <span className="timeline-label">03 / PRACTICAL EXPERIENCE</span>
-        <h4>Collaborative Project Development</h4>
-        <p>
-          Applying technical knowledge through teamwork,
-          real-world project workflows and creative problem-solving.
-        </p>
-      </div>
-    </article>
-  </div>
-</div>
-
-        </section>
-
-        {/* PROJECTS */}
-        <section className="projects-section" id="work">
-          <div className="section-label">
-            <span>02 / SELECTED WORK</span>
-            <span>WHAT WE CREATE</span>
-          </div>
-
-          <div className="projects-heading">
-            <div>
-              <p className="projects-eyebrow">
-                OUR CREATIVE PORTFOLIO
-              </p>
-
-              <h2>
-                Ideas transformed
-                <br />
-                into <span>reality.</span>
-              </h2>
+              <button
+                className={activeProfileTab === 'Awards' ? 'active' : ''}
+                onClick={() => setActiveProfileTab('Awards')}
+              >
+                Achievements
+              </button>
             </div>
 
-            <p className="projects-intro">
-              A collection of digital experiences, creative ideas
-              and solutions built with purpose.
-            </p>
-          </div>
-
-          {/* PROJECT CATEGORY FILTERS */}
-          <div className="project-filters">
-            {categories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                className={
-                  selectedCategory === category ? 'active' : ''
-                }
-                onClick={() => setSelectedCategory(category)}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-
-          {/* PROJECT CARDS */}
-          <div className="projects-grid">
-            {filteredProjects.map((project, index) => (
-              <article className="project-card" key={project.id}>
-                <div className="project-card-top">
-                  <span className="project-category">
-                    {project.category}
-                  </span>
-
-                  <span className="project-number">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
+            {/* SKILLS TAB */}
+            {activeProfileTab === 'Skills' && (
+              <div className="tab-content skills-area">
+                <div className="skills-heading">
+                  <p className="projects-eyebrow">OUR EXPERTISE</p>
+                  <h3>Skills that bring <span>ideas to life.</span></h3>
+                  <p>Technologies and tools our team uses to create meaningful digital experiences.</p>
                 </div>
 
-                <h3>{project.title}</h3>
+                <div className="skills-progress-grid">
+                  {skills.map((skill) => (
+                    <div className="skill-progress-card" key={skill.id}>
+                      <div className="skill-progress-info">
+                        <div>
+                          <h4>{skill.name}</h4>
+                          <span>{skill.category}</span>
+                        </div>
+                        <strong>{skill.level}%</strong>
+                      </div>
 
-                <p className="project-description">
-                  {project.description}
+                      <div className="skill-progress-track">
+                        <div
+                          className="skill-progress-fill"
+                          style={{ width: `${skill.level}%` }}
+                        ></div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* EDUCATION TAB */}
+            {activeProfileTab === 'Education' && (
+              <div className="tab-content education-area">
+                <div className="education-heading">
+                  <p className="projects-eyebrow">OUR LEARNING JOURNEY</p>
+                  <h3>Education & <span>Growth.</span></h3>
+                  <p>A continuous journey of learning, collaboration and building practical experience.</p>
+                </div>
+
+                <div className="education-timeline">
+                  <article className="timeline-item">
+                    <span className="timeline-marker"></span>
+                    <div className="timeline-content">
+                      <span className="timeline-label">01 / FOUNDATION</span>
+                      <h4>Academic Foundation</h4>
+                      <p>Building a strong foundation in computer science, programming concepts and problem-solving.</p>
+                    </div>
+                  </article>
+
+                  <article className="timeline-item">
+                    <span className="timeline-marker"></span>
+                    <div className="timeline-content">
+                      <span className="timeline-label">02 / DEVELOPMENT</span>
+                      <h4>Web Development Learning</h4>
+                      <p>Exploring frontend technologies, responsive design, modern frameworks and database fundamentals.</p>
+                    </div>
+                  </article>
+
+                  <article className="timeline-item">
+                    <span className="timeline-marker"></span>
+                    <div className="timeline-content">
+                      <span className="timeline-label">03 / PRACTICAL EXPERIENCE</span>
+                      <h4>Collaborative Project Development</h4>
+                      <p>Applying technical knowledge through teamwork, real-world project workflows and creative problem-solving.</p>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            )}
+
+            {/* ACHIEVEMENTS TAB */}
+            {activeProfileTab === 'Awards' && (
+              <div className="tab-content achievements-area">
+                <div className="education-heading">
+                  <p className="projects-eyebrow">OUR MILESTONES</p>
+                  <h3>Achievements & <span>Experience.</span></h3>
+                  <p>Highlights from our learning and development journey.</p>
+                </div>
+
+                <div className="achievements-grid">
+                  <article className="achievement-card">
+                    <span>01 / INTERNSHIP</span>
+                    <h4>Full-Stack Web Development</h4>
+                    <p>Worked on backend development, REST APIs, database integration and deployment.</p>
+                  </article>
+
+                  <article className="achievement-card">
+                    <span>02 / PROJECT</span>
+                    <h4>MOM's Cafe & Bakery</h4>
+                    <p>Developed a backend system with MongoDB, Express.js and Node.js.</p>
+                  </article>
+
+                  <article className="achievement-card">
+                    <span>03 / COLLABORATION</span>
+                    <h4>Team Portfolio Development</h4>
+                    <p>Collaborated on an interactive developer portfolio and blog website.</p>
+                  </article>
+                </div>
+              </div>
+            )}
+
+          </div>
+
+          {/* PROJECTS */}
+          <section className="projects-section" id="work">
+            <div className="section-label">
+              <span>02 / SELECTED WORK</span>
+              <span>WHAT WE CREATE</span>
+            </div>
+
+            <div className="projects-heading">
+              <div>
+                <p className="projects-eyebrow">
+                  OUR CREATIVE PORTFOLIO
                 </p>
 
-                <div className="project-technologies">
-                  {project.technologies.map((technology) => (
-                    <span key={technology}>
-                      {technology}
+                <h2>
+                  Ideas transformed
+                  <br />
+                  into <span>reality.</span>
+                </h2>
+              </div>
+
+              <p className="projects-intro">
+                A collection of digital experiences, creative ideas
+                and solutions built with purpose.
+              </p>
+            </div>
+
+            {/* PROJECT CATEGORY FILTERS */}
+            <div className="project-filters">
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  className={
+                    selectedCategory === category ? 'active' : ''
+                  }
+                  onClick={() => setSelectedCategory(category)}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+
+            {/* PROJECT CARDS */}
+            <div className="projects-grid">
+              {filteredProjects.map((project, index) => (
+                <article className="project-card" key={project.id}>
+                  <div className="project-card-top">
+                    <span className="project-category">
+                      {project.category}
                     </span>
+
+                    <span className="project-number">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+
+                  <h3>{project.title}</h3>
+
+                  <p className="project-description">
+                    {project.description}
+                  </p>
+
+                  <div className="project-technologies">
+                    {project.technologies.map((technology) => (
+                      <span key={technology}>
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    className="project-details-btn"
+                    onClick={() => setSelectedProject(project)}
+                  >
+                    View Project Details ↗
+                  </button>
+                </article>
+              ))}
+
+              {filteredProjects.length === 0 && (
+                <p className="empty-projects">
+                  No projects available in this category.
+                </p>
+              )}
+            </div>
+          </section>
+
+          {/* BLOG */}
+          <section className="blog-section" id="blog">
+            <div className="section-label">
+              <span>03 / OUR JOURNAL</span>
+              <span>THOUGHTS & PERSPECTIVES</span>
+            </div>
+
+            {selectedArticle ? (
+              /* SINGLE ARTICLE READER */
+              <article className="article-reader">
+                <button
+                  type="button"
+                  className="article-back-btn"
+                  onClick={() => setSelectedArticle(null)}
+                >
+                  ← Back to Journal
+                </button>
+
+                <div className="article-cover">
+                  <div className="article-cover-glow"></div>
+                  <span className="article-cover-label">NEXORA / JOURNAL</span>
+                  <span className="article-cover-category">
+                    {selectedArticle.category}
+                  </span>
+                  <div className="article-cover-title">
+                    <span>INSIGHTS & IDEAS</span>
+                    <strong>{selectedArticle.category}</strong>
+                  </div>
+                </div>
+
+                <div className="article-reader-header">
+                  <div className="article-meta">
+                    <span>{selectedArticle.category}</span>
+                    <span>{selectedArticle.readTime || "3 min read"}</span>
+                    <span>
+                      {new Date(selectedArticle.date + "T00:00:00").toLocaleDateString(
+                        "en-IN",
+                        { day: "numeric", month: "long", year: "numeric" }
+                      )}
+                    </span>
+                  </div>
+
+                  <h1>{selectedArticle.title}</h1>
+
+                  <p className="article-excerpt">
+                    {selectedArticle.excerpt}
+                  </p>
+
+                  <div className="article-author">
+                    <div className="article-author-avatar">
+                      {selectedArticle.author?.charAt(0) || "N"}
+                    </div>
+                    <div>
+                      <strong>{selectedArticle.author || "NEXORA Team"}</strong>
+                      <span>Author · NEXORA Journal</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="article-divider"></div>
+
+                <div className="article-body">
+                  {(selectedArticle.content || "")
+                    .split("\n\n")
+                    .filter(Boolean)
+                    .map((paragraph, index) => {
+                      const heading = paragraph.startsWith("## ");
+
+                      return heading ? (
+                        <h2 key={index}>{paragraph.replace("## ", "")}</h2>
+                      ) : (
+                        <p key={index}>{paragraph}</p>
+                      );
+                    })}
+                </div>
+
+                <div className="article-tags">
+                  <span>EXPLORE TOPICS</span>
+                  <div>
+                    {(selectedArticle.tags || []).map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  className="article-back-bottom"
+                  onClick={() => setSelectedArticle(null)}
+                >
+                  ← Back to all articles
+                </button>
+              </article>
+            ) : (
+              <>
+                <div className="blog-heading">
+                  <div>
+                    <p className="blog-eyebrow">
+                      INSIDE THE NEXORA MIND
+                    </p>
+
+                    <h2>
+                      Thoughts, ideas
+                      <br />
+                      & <span>technology.</span>
+                    </h2>
+                  </div>
+
+                  <p className="blog-intro">
+                    Exploring the latest in development, technology
+                    and creative thinking through our team's experiences.
+                  </p>
+                </div>
+
+                <div className="blog-grid">
+                  {blogArticles.map((article, index) => (
+                    <article className="blog-card" key={article.id}>
+                      <div className="blog-card-top">
+                        <span>{article.category}</span>
+                        <span className="blog-number">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+
+                      <div className="blog-card-content">
+                        <h3>{article.title}</h3>
+                        <p>{article.excerpt}</p>
+                      </div>
+
+                      <div className="blog-card-footer">
+                        <span>
+                          {article.readTime || "3 min read"}
+                        </span>
+
+                        <button
+                          type="button"
+                          className="blog-read-btn"
+                          onClick={() => {
+                            setSelectedArticle(article);
+                            document.getElementById("blog")?.scrollIntoView({
+                              behavior: "smooth"
+                            });
+                          }}
+                          aria-label={`Read ${article.title}`}
+                        >
+                          Read Article <span>↗</span>
+                        </button>
+                      </div>
+                    </article>
                   ))}
+                </div>
+              </>
+            )}
+          </section>
+
+
+          {/* CONTACT */}
+          <section className="contact-section" id="contact">
+            <div className="section-label">
+              <span>04 / GET IN TOUCH</span>
+              <span>LET'S CONNECT</span>
+            </div>
+
+            <div className="contact-content">
+              <div className="contact-left">
+                <p className="contact-eyebrow">
+                  HAVE A PROJECT IN MIND?
+                </p>
+
+                <h2>
+                  Let's create
+                  <br />
+                  something <span>remarkable.</span>
+                </h2>
+
+                <p className="contact-description">
+                  Have an idea, a project or just want to connect?
+                  We'd love to hear from you. Let's turn your vision
+                  into something meaningful.
+                </p>
+
+                <a
+                  href="mailto:hello@example.com"
+                  className="contact-email"
+                >
+                  hello@example.com ↗
+                </a>
+              </div>
+
+              <div className="contact-right">
+                <div className="contact-info">
+                  <span>01</span>
+
+                  <div>
+                    <h3>Start a Conversation</h3>
+                    <p>Tell us about your idea or project.</p>
+                  </div>
+
+                  <a href="mailto:hello@example.com">↗</a>
+                </div>
+
+                <div className="contact-info">
+                  <span>02</span>
+
+                  <div>
+                    <h3>Explore Our Work</h3>
+                    <p>Discover our projects and capabilities.</p>
+                  </div>
+
+                  <a href="#work">↗</a>
+                </div>
+
+                <div className="contact-info">
+                  <span>03</span>
+
+                  <div>
+                    <h3>Meet Our Team</h3>
+                    <p>Get to know the people behind NEXORA.</p>
+                  </div>
+
+                  <a href="#about">↗</a>
+                </div>
+              </div>
+            </div>
+
+            <div className="contact-bottom">
+              <span>
+                GOOD IDEAS START WITH A CONVERSATION.
+              </span>
+
+              <span>
+                WE'RE READY WHEN YOU ARE ↗
+              </span>
+            </div>
+          </section>
+
+          {/* PROJECT DETAILS MODAL */}
+          {selectedProject && (
+            <div
+              className="project-modal-overlay"
+              onClick={() => setSelectedProject(null)}
+            >
+              <div
+                className="project-modal"
+                onClick={(event) => event.stopPropagation()}
+              >
+                <button
+                  type="button"
+                  className="modal-close"
+                  onClick={() => setSelectedProject(null)}
+                  aria-label="Close project details"
+                >
+                  ×
+                </button>
+
+                <span className="project-category">
+                  {selectedProject.category}
+                </span>
+
+                <h2>{selectedProject.title}</h2>
+
+                <p>{selectedProject.description}</p>
+
+                <div className="modal-architecture">
+                  <h3>Project Architecture</h3>
+
+                  <p>
+                    <strong>Frontend:</strong>{' '}
+                    {selectedProject.architecture?.frontend || 'Not specified'}
+                  </p>
+
+                  <p>
+                    <strong>Backend:</strong>{' '}
+                    {selectedProject.architecture?.backend || 'Not specified'}
+                  </p>
+
+                  <p>
+                    <strong>Database:</strong>{' '}
+                    {selectedProject.architecture?.database || 'Not specified'}
+                  </p>
+                </div>
+
+                <div className="modal-features">
+                  <h3>Key Features</h3>
+
+                  <ul>
+                    {(selectedProject.architecture?.features || []).map(
+                      (feature, index) => (
+                        <li key={index}>{feature}</li>
+                      )
+                    )}
+                  </ul>
                 </div>
 
                 <button
                   type="button"
                   className="project-details-btn"
-                  onClick={() => setSelectedProject(project)}
+                  onClick={() => setSelectedProject(null)}
                 >
-                  View Project Details ↗
+                  Close Details
                 </button>
-              </article>
-            ))}
-
-            {filteredProjects.length === 0 && (
-              <p className="empty-projects">
-                No projects available in this category.
-              </p>
-            )}
-          </div>
-        </section>
-
-{/* BLOG */}
-<section className="blog-section" id="blog">
-  <div className="section-label">
-    <span>03 / OUR JOURNAL</span>
-    <span>THOUGHTS & PERSPECTIVES</span>
-  </div>
-
-  {selectedArticle ? (
-    /* SINGLE ARTICLE READER */
-    <article className="article-reader">
-      <button
-        type="button"
-        className="article-back-btn"
-        onClick={() => setSelectedArticle(null)}
-      >
-        ← Back to Journal
-      </button>
-
-      <div className="article-cover">
-        <div className="article-cover-glow"></div>
-        <span className="article-cover-label">NEXORA / JOURNAL</span>
-        <span className="article-cover-category">
-          {selectedArticle.category}
-        </span>
-        <div className="article-cover-title">
-          <span>INSIGHTS & IDEAS</span>
-          <strong>{selectedArticle.category}</strong>
-        </div>
-      </div>
-
-      <div className="article-reader-header">
-        <div className="article-meta">
-          <span>{selectedArticle.category}</span>
-          <span>{selectedArticle.readTime || "3 min read"}</span>
-          <span>
-            {new Date(selectedArticle.date + "T00:00:00").toLocaleDateString(
-              "en-IN",
-              { day: "numeric", month: "long", year: "numeric" }
-            )}
-          </span>
-        </div>
-
-        <h1>{selectedArticle.title}</h1>
-
-        <p className="article-excerpt">
-          {selectedArticle.excerpt}
-        </p>
-
-        <div className="article-author">
-          <div className="article-author-avatar">
-            {selectedArticle.author?.charAt(0) || "N"}
-          </div>
-          <div>
-            <strong>{selectedArticle.author || "NEXORA Team"}</strong>
-            <span>Author · NEXORA Journal</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="article-divider"></div>
-
-      <div className="article-body">
-        {(selectedArticle.content || "")
-          .split("\n\n")
-          .filter(Boolean)
-          .map((paragraph, index) => {
-            const heading = paragraph.startsWith("## ");
-
-            return heading ? (
-              <h2 key={index}>{paragraph.replace("## ", "")}</h2>
-            ) : (
-              <p key={index}>{paragraph}</p>
-            );
-          })}
-      </div>
-
-      <div className="article-tags">
-        <span>EXPLORE TOPICS</span>
-        <div>
-          {(selectedArticle.tags || []).map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
-        </div>
-      </div>
-
-      <button
-        type="button"
-        className="article-back-bottom"
-        onClick={() => setSelectedArticle(null)}
-      >
-        ← Back to all articles
-      </button>
-    </article>
-  ) : (
-    <>
-      <div className="blog-heading">
-        <div>
-          <p className="blog-eyebrow">
-            INSIDE THE NEXORA MIND
-          </p>
-
-          <h2>
-            Thoughts, ideas
-            <br />
-            & <span>technology.</span>
-          </h2>
-        </div>
-
-        <p className="blog-intro">
-          Exploring the latest in development, technology
-          and creative thinking through our team's experiences.
-        </p>
-      </div>
-
-      <div className="blog-grid">
-        {blogArticles.map((article, index) => (
-          <article className="blog-card" key={article.id}>
-            <div className="blog-card-top">
-              <span>{article.category}</span>
-              <span className="blog-number">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-            </div>
-
-            <div className="blog-card-content">
-              <h3>{article.title}</h3>
-              <p>{article.excerpt}</p>
-            </div>
-
-            <div className="blog-card-footer">
-              <span>
-                {article.readTime || "3 min read"}
-              </span>
-
-              <button
-                type="button"
-                className="blog-read-btn"
-                onClick={() => {
-                  setSelectedArticle(article);
-                  document.getElementById("blog")?.scrollIntoView({
-                    behavior: "smooth"
-                  });
-                }}
-                aria-label={`Read ${article.title}`}
-              >
-                Read Article <span>↗</span>
-              </button>
-            </div>
-          </article>
-        ))}
-      </div>
-    </>
-  )}
-</section>
-
-
-        {/* CONTACT */}
-        <section className="contact-section" id="contact">
-          <div className="section-label">
-            <span>04 / GET IN TOUCH</span>
-            <span>LET'S CONNECT</span>
-          </div>
-
-          <div className="contact-content">
-            <div className="contact-left">
-              <p className="contact-eyebrow">
-                HAVE A PROJECT IN MIND?
-              </p>
-
-              <h2>
-                Let's create
-                <br />
-                something <span>remarkable.</span>
-              </h2>
-
-              <p className="contact-description">
-                Have an idea, a project or just want to connect?
-                We'd love to hear from you. Let's turn your vision
-                into something meaningful.
-              </p>
-
-              <a
-                href="mailto:hello@example.com"
-                className="contact-email"
-              >
-                hello@example.com ↗
-              </a>
-            </div>
-
-            <div className="contact-right">
-              <div className="contact-info">
-                <span>01</span>
-
-                <div>
-                  <h3>Start a Conversation</h3>
-                  <p>Tell us about your idea or project.</p>
-                </div>
-
-                <a href="mailto:hello@example.com">↗</a>
-              </div>
-
-              <div className="contact-info">
-                <span>02</span>
-
-                <div>
-                  <h3>Explore Our Work</h3>
-                  <p>Discover our projects and capabilities.</p>
-                </div>
-
-                <a href="#work">↗</a>
-              </div>
-
-              <div className="contact-info">
-                <span>03</span>
-
-                <div>
-                  <h3>Meet Our Team</h3>
-                  <p>Get to know the people behind NEXORA.</p>
-                </div>
-
-                <a href="#about">↗</a>
               </div>
             </div>
-          </div>
-
-          <div className="contact-bottom">
-            <span>
-              GOOD IDEAS START WITH A CONVERSATION.
-            </span>
-
-            <span>
-              WE'RE READY WHEN YOU ARE ↗
-            </span>
-          </div>
-        </section>
-
-        {/* PROJECT DETAILS MODAL */}
-        {selectedProject && (
-          <div
-            className="project-modal-overlay"
-            onClick={() => setSelectedProject(null)}
-          >
-            <div
-              className="project-modal"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <button
-                type="button"
-                className="modal-close"
-                onClick={() => setSelectedProject(null)}
-                aria-label="Close project details"
-              >
-                ×
-              </button>
-
-              <span className="project-category">
-                {selectedProject.category}
-              </span>
-
-              <h2>{selectedProject.title}</h2>
-
-              <p>{selectedProject.description}</p>
-
-              <div className="modal-architecture">
-                <h3>Project Architecture</h3>
-
-                <p>
-                  <strong>Frontend:</strong>{' '}
-                  {selectedProject.architecture?.frontend || 'Not specified'}
-                </p>
-
-                <p>
-                  <strong>Backend:</strong>{' '}
-                  {selectedProject.architecture?.backend || 'Not specified'}
-                </p>
-
-                <p>
-                  <strong>Database:</strong>{' '}
-                  {selectedProject.architecture?.database || 'Not specified'}
-                </p>
-              </div>
-
-              <div className="modal-features">
-                <h3>Key Features</h3>
-
-                <ul>
-                  {(selectedProject.architecture?.features || []).map(
-                    (feature, index) => (
-                      <li key={index}>{feature}</li>
-                    )
-                  )}
-                </ul>
-              </div>
-
-              <button
-                type="button"
-                className="project-details-btn"
-                onClick={() => setSelectedProject(null)}
-              >
-                Close Details
-              </button>
-            </div>
-          </div>
-        )}
+          )}
       </main>
 
       {/* FOOTER */}
