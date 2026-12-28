@@ -4,8 +4,19 @@ import './App.css'
 import projects from './data/projects'
 import skills from './data/skills'
 import blogArticles from './data/blogArticles'
+import { useState } from 'react'
 
 function App() {
+  const [selectedCategory, setSelectedCategory] = useState('All')
+  const [selectedProject, setSelectedProject] = useState(null)
+
+  const filteredProjects =
+    selectedCategory === 'All'
+      ? projects
+      : projects.filter(
+        (project) => project.category === selectedCategory
+      )
+
   return (
     <>
       {/* NAVBAR */}
@@ -27,7 +38,6 @@ function App() {
       </header>
 
       <main>
-        
         {/* HERO */}
         <section className="hero-section" id="home">
           <div className="hero-content">
@@ -66,12 +76,22 @@ function App() {
             </div>
 
             <div className="hero-socials">
-              <a href="https://github.com/" target="_blank" rel="noreferrer">
+              <a
+                href="https://github.com/"
+                target="_blank"
+                rel="noreferrer"
+              >
                 GitHub ↗
               </a>
-              <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noreferrer"
+              >
                 LinkedIn ↗
               </a>
+
               <a href="#contact">Contact ↗</a>
             </div>
           </div>
@@ -147,7 +167,6 @@ function App() {
           </div>
         </section>
 
-        
         {/* PROJECTS */}
         <section className="projects-section" id="work">
           <div className="section-label">
@@ -157,7 +176,10 @@ function App() {
 
           <div className="projects-heading">
             <div>
-              <p className="projects-eyebrow">OUR CREATIVE PORTFOLIO</p>
+              <p className="projects-eyebrow">
+                OUR CREATIVE PORTFOLIO
+              </p>
+
               <h2>
                 Ideas transformed
                 <br />
@@ -171,31 +193,60 @@ function App() {
             </p>
           </div>
 
+          {/* FILTER BUTTONS */}
+          <div className="project-filters">
+            {['All', 'Full-Stack', 'Web', 'UI'].map((category) => (
+              <button
+                key={category}
+                onClick={() => setSelectedCategory(category)}
+                className={
+                  selectedCategory === category ? 'active' : ''
+                }
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+
+          {/* PROJECT CARDS */}
           <div className="projects-grid">
-            {projects.map((project, index) => (
+            {filteredProjects.map((project) => (
               <article className="project-card" key={project.id}>
                 <div className="project-card-top">
-                  <span>PROJECT / 0{index + 1}</span>
-                  <span className="project-arrow">↗</span>
+                  <span className="project-category">
+                    {project.category}
+                  </span>
+
+                  <span className="project-number">
+                    0{project.id}
+                  </span>
                 </div>
 
-                <div className="project-card-content">
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                </div>
+                <h3>{project.title}</h3>
 
-                <div className="project-tech">
-                  {project.technologies.map((tech, techIndex) => (
-                    <span key={techIndex}>{tech}</span>
+                <p className="project-description">
+                  {project.description}
+                </p>
+
+                <div className="project-technologies">
+                  {project.technologies.map((technology) => (
+                    <span key={technology}>
+                      {technology}
+                    </span>
                   ))}
                 </div>
+
+                <button
+                  className="project-details-btn"
+                  onClick={() => setSelectedProject(project)}
+                >
+                  View Project Details ↗
+                </button>
               </article>
             ))}
           </div>
         </section>
 
-
-        
         {/* BLOG */}
         <section className="blog-section" id="blog">
           <div className="section-label">
@@ -205,7 +256,10 @@ function App() {
 
           <div className="blog-heading">
             <div>
-              <p className="blog-eyebrow">INSIDE THE NEXORA MIND</p>
+              <p className="blog-eyebrow">
+                INSIDE THE NEXORA MIND
+              </p>
+
               <h2>
                 Thoughts, ideas
                 <br />
@@ -224,7 +278,9 @@ function App() {
               <article className="blog-card" key={article.id}>
                 <div className="blog-card-top">
                   <span>{article.category}</span>
-                  <span className="blog-number">0{index + 1}</span>
+                  <span className="blog-number">
+                    0{index + 1}
+                  </span>
                 </div>
 
                 <div className="blog-card-content">
@@ -241,7 +297,6 @@ function App() {
           </div>
         </section>
 
-        
         {/* CONTACT */}
         <section className="contact-section" id="contact">
           <div className="section-label">
@@ -251,7 +306,9 @@ function App() {
 
           <div className="contact-content">
             <div className="contact-left">
-              <p className="contact-eyebrow">HAVE A PROJECT IN MIND?</p>
+              <p className="contact-eyebrow">
+                HAVE A PROJECT IN MIND?
+              </p>
 
               <h2>
                 Let's create
@@ -276,39 +333,115 @@ function App() {
             <div className="contact-right">
               <div className="contact-info">
                 <span>01</span>
+
                 <div>
                   <h3>Start a Conversation</h3>
                   <p>Tell us about your idea or project.</p>
                 </div>
+
                 <a href="mailto:hello@example.com">↗</a>
               </div>
 
               <div className="contact-info">
                 <span>02</span>
+
                 <div>
                   <h3>Explore Our Work</h3>
                   <p>Discover our projects and capabilities.</p>
                 </div>
+
                 <a href="#work">↗</a>
               </div>
 
               <div className="contact-info">
                 <span>03</span>
+
                 <div>
                   <h3>Meet Our Team</h3>
                   <p>Get to know the people behind NEXORA.</p>
                 </div>
+
                 <a href="#about">↗</a>
               </div>
             </div>
           </div>
 
           <div className="contact-bottom">
-            <span>GOOD IDEAS START WITH A CONVERSATION.</span>
-            <span>WE'RE READY WHEN YOU ARE ↗</span>
+            <span>
+              GOOD IDEAS START WITH A CONVERSATION.
+            </span>
+
+            <span>
+              WE'RE READY WHEN YOU ARE ↗
+            </span>
           </div>
         </section>
 
+        {/* PROJECT DETAILS MODAL */}
+        {selectedProject && (
+          <div
+            className="project-modal-overlay"
+            onClick={() => setSelectedProject(null)}
+          >
+            <div
+              className="project-modal"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <button
+                className="modal-close"
+                onClick={() => setSelectedProject(null)}
+              >
+                ×
+              </button>
+
+              <span className="project-category">
+                {selectedProject.category}
+              </span>
+
+              <h2>{selectedProject.title}</h2>
+
+              <p>{selectedProject.description}</p>
+
+              <div className="modal-architecture">
+                <h3>Project Architecture</h3>
+
+                <p>
+                  <strong>Frontend:</strong>{' '}
+                  {selectedProject.architecture?.frontend || 'Not specified'}
+                </p>
+
+                <p>
+                  <strong>Backend:</strong>{' '}
+                  {selectedProject.architecture?.backend || 'Not specified'}
+                </p>
+
+                <p>
+                  <strong>Database:</strong>{' '}
+                  {selectedProject.architecture?.database || 'Not specified'}
+                </p>
+              </div>
+
+              <div className="modal-features">
+                <h3>Key Features</h3>
+
+                <ul>
+                  {(selectedProject.architecture?.features || []).map(
+                    (feature, index) => (
+                      <li key={index}>{feature}</li>
+                    )
+                  )}
+                </ul>
+              </div>
+
+              <button
+                className="project-details-btn"
+                onClick={() => setSelectedProject(null)}
+              >
+                Close Details
+              </button>
+            </div>
+          </div>
+        )}
       </main>
 
       {/* FOOTER */}
