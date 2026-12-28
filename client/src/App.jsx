@@ -10,6 +10,7 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [selectedProject, setSelectedProject] = useState(null)
 
+
   const categories = [
     'All',
     ...new Set(projects.map((project) => project.category))
@@ -188,18 +189,104 @@ function App() {
             </div>
           </div>
 
-          <div className="skills-area">
-            <h3>Our Skills & Technologies</h3>
+         
+{/* SKILLS PROFICIENCY */}
+<div className="skills-area">
+  <div className="skills-heading">
+    <p className="projects-eyebrow">OUR EXPERTISE</p>
+    <h3>
+      Skills that bring
+      <br />
+      <span>ideas to life.</span>
+    </h3>
+    <p>
+      Technologies and tools our team uses to create
+      meaningful digital experiences.
+    </p>
+  </div>
 
-            <div className="data-grid">
-              {skills.map((skill) => (
-                <div className="data-card" key={skill.id}>
-                  <h4>{skill.name}</h4>
-                  <p>{skill.category}</p>
-                </div>
-              ))}
-            </div>
+  <div className="skills-progress-grid">
+    {skills.map((skill) => (
+      <div className="skill-progress-card" key={skill.id}>
+        <div className="skill-progress-info">
+          <div>
+            <h4>{skill.name}</h4>
+            <span>{skill.category}</span>
           </div>
+
+          <strong>{skill.level}%</strong>
+        </div>
+
+        <div
+          className="skill-progress-track"
+          role="progressbar"
+          aria-label={`${skill.name} proficiency`}
+          aria-valuenow={skill.level}
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <div
+            className="skill-progress-fill"
+            style={{ width: `${skill.level}%` }}
+          ></div>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+{/* EDUCATION TIMELINE */}
+<div className="education-area">
+  <div className="education-heading">
+    <p className="projects-eyebrow">OUR LEARNING JOURNEY</p>
+    <h3>
+      Education & <span>Growth.</span>
+    </h3>
+    <p>
+      A continuous journey of learning, collaboration
+      and building practical experience.
+    </p>
+  </div>
+
+  <div className="education-timeline">
+    <article className="timeline-item">
+      <span className="timeline-marker"></span>
+      <div className="timeline-content">
+        <span className="timeline-label">01 / FOUNDATION</span>
+        <h4>Academic Foundation</h4>
+        <p>
+          Building a strong foundation in computer science,
+          programming concepts and problem-solving.
+        </p>
+      </div>
+    </article>
+
+    <article className="timeline-item">
+      <span className="timeline-marker"></span>
+      <div className="timeline-content">
+        <span className="timeline-label">02 / DEVELOPMENT</span>
+        <h4>Web Development Learning</h4>
+        <p>
+          Exploring frontend technologies, responsive design,
+          modern frameworks and database fundamentals.
+        </p>
+      </div>
+    </article>
+
+    <article className="timeline-item">
+      <span className="timeline-marker"></span>
+      <div className="timeline-content">
+        <span className="timeline-label">03 / PRACTICAL EXPERIENCE</span>
+        <h4>Collaborative Project Development</h4>
+        <p>
+          Applying technical knowledge through teamwork,
+          real-world project workflows and creative problem-solving.
+        </p>
+      </div>
+    </article>
+  </div>
+</div>
+
         </section>
 
         {/* PROJECTS */}
