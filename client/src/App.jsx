@@ -1,3 +1,4 @@
+
 import './App.css'
 
 import projects from './data/projects'
@@ -9,61 +10,19 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [selectedProject, setSelectedProject] = useState(null)
   const [selectedArticle, setSelectedArticle] = useState(null)
-  const [blogSearch, setBlogSearch] = useState('')
-  const [selectedTag, setSelectedTag] = useState('All')
   const [activeProfileTab, setActiveProfileTab] = useState('Skills')
-  const [selectedSkillCategory, setSelectedSkillCategory] = useState('All')
 
   const categories = [
     'All',
     ...new Set(projects.map((project) => project.category))
   ]
 
-  const skillCategories = [
-    'All',
-    ...new Set(skills.map((skill) => skill.category))
-  ]
-
-  const filteredSkills =
-    selectedSkillCategory === 'All'
-      ? skills
-      : skills.filter(
-          (skill) => skill.category === selectedSkillCategory
-        )
-
   const filteredProjects =
     selectedCategory === 'All'
       ? projects
       : projects.filter(
-          (project) => project.category === selectedCategory
-        )
-
-  const blogTags = [
-    'All',
-    ...new Set(blogArticles.flatMap((article) => article.tags || []))
-  ]
-
-  const normalizedBlogSearch = blogSearch.trim().toLowerCase()
-
-  const filteredArticles = blogArticles.filter((article) => {
-    const searchableText = [
-      article.title,
-      article.excerpt,
-      article.category,
-      article.author,
-      article.content,
-      ...(article.tags || [])
-    ]
-      .filter(Boolean)
-      .join(' ')
-      .toLowerCase()
-
-    const matchesSearch = searchableText.includes(normalizedBlogSearch)
-    const matchesTag =
-      selectedTag === 'All' || (article.tags || []).includes(selectedTag)
-
-    return matchesSearch && matchesTag
-  })
+        (project) => project.category === selectedCategory
+      )
 
   return (
     <>
@@ -107,6 +66,7 @@ function App() {
                 <span>purpose & passion.</span>
               </h1>
 
+              {/* COMPACT MOBILE ARTWORK */}
               <div className="hero-mobile-art">
                 <div className="art-glow"></div>
                 <div className="art-ring ring-one"></div>
@@ -158,6 +118,7 @@ function App() {
             </div>
           </div>
 
+          {/* HERO DIGITAL ARTWORK */}
           <div className="hero-visual">
             <div className="visual-top">
               <span>INDEPENDENT DIGITAL STUDIO</span>
@@ -166,6 +127,7 @@ function App() {
 
             <div className="visual-center">
               <div className="art-glow"></div>
+
               <div className="art-ring ring-one"></div>
               <div className="art-ring ring-two"></div>
 
@@ -196,7 +158,7 @@ function App() {
           </div>
         </section>
 
-        {/* ABOUT + PROFILE */}
+        {/* ABOUT + SKILLS */}
         <section className="about-section" id="about">
           <div className="section-label">
             <span>01 / ABOUT US</span>
@@ -228,326 +190,137 @@ function App() {
             </div>
           </div>
 
-          {/* INTERACTIVE PROFILE */}
+          {/* INTERACTIVE PROFILE TABS */}
           <div className="profile-tabs-section">
+            {/* TAB NAVIGATION */}
             <div className="profile-tabs">
               <button
                 className={activeProfileTab === 'Skills' ? 'active' : ''}
                 onClick={() => setActiveProfileTab('Skills')}
               >
-                Technical Skills <span>01</span>
+                Technical Skills
               </button>
 
               <button
                 className={activeProfileTab === 'Education' ? 'active' : ''}
                 onClick={() => setActiveProfileTab('Education')}
               >
-                Education <span>02</span>
+                Education
               </button>
 
               <button
                 className={activeProfileTab === 'Awards' ? 'active' : ''}
                 onClick={() => setActiveProfileTab('Awards')}
               >
-                Achievements <span>03</span>
+                Achievements
               </button>
             </div>
 
-            {/* SKILLS */}
+            {/* SKILLS TAB */}
             {activeProfileTab === 'Skills' && (
-              <div className="tab-content nexora-skills">
-                <div className="nexora-skills-heading">
-                  <div className="nexora-skills-intro">
-                    <p className="nexora-skills-eyebrow">
-                      01 / TECHNICAL EXPERTISE
-                    </p>
-
-                    <h3>
-                      Turning knowledge into
-                      <br />
-                      <span>possibilities.</span>
-                    </h3>
-
-                    <p className="nexora-skills-description">
-                      Our technology stack and the tools we use
-                      to transform ideas into digital experiences.
-                    </p>
-                  </div>
-
-                  <div className="nexora-skills-total">
-                    <strong>
-                      {String(skills.length).padStart(2, '0')}
-                    </strong>
-                    <span>TECHNOLOGIES</span>
-                  </div>
-                </div>
-
-                <div
-                  className="nexora-skill-filters"
-                  aria-label="Filter skills"
-                >
-                  {skillCategories.map((category) => (
-                    <button
-                      key={category}
-                      type="button"
-                      className={
-                        selectedSkillCategory === category
-                          ? 'active'
-                          : ''
-                      }
-                      onClick={() =>
-                        setSelectedSkillCategory(category)
-                      }
-                      aria-pressed={
-                        selectedSkillCategory === category
-                      }
-                    >
-                      {category === 'All' ? 'All Skills' : category}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="nexora-skills-grid">
-                  {filteredSkills.map((skill, index) => {
-                    const levelLabel =
-                      skill.level >= 80
-                        ? 'ADVANCED'
-                        : skill.level >= 60
-                          ? 'INTERMEDIATE'
-                          : 'DEVELOPING'
-
-                    return (
-                      <article
-                        className="nexora-skill-card"
-                        key={skill.id}
-                      >
-                        <div className="nexora-skill-card-top">
-                          <span>
-                            SKILL /{' '}
-                            {String(index + 1).padStart(2, '0')}
-                          </span>
-
-                          <span className="nexora-skill-category">
-                            {skill.category}
-                          </span>
-                        </div>
-
-                        <div className="nexora-skill-info">
-                          <h4>{skill.name}</h4>
-                          <strong>{skill.level}%</strong>
-                        </div>
-
-                        <div
-                          className="nexora-skill-track"
-                          role="progressbar"
-                          aria-label={`${skill.name} skill level`}
-                          aria-valuenow={skill.level}
-                          aria-valuemin={0}
-                          aria-valuemax={100}
-                        >
-                          <span
-                            className="nexora-skill-fill"
-                            style={{ width: `${skill.level}%` }}
-                          />
-                        </div>
-
-                        <div className="nexora-skill-footer">
-                          <span>PROGRESS INDICATOR</span>
-                          <span>{levelLabel}</span>
-                        </div>
-                      </article>
-                    )
-                  })}
-                </div>
-
-                {filteredSkills.length === 0 && (
-                  <p className="nexora-skills-empty">
-                    No skills available in this category.
+              <div className="tab-content skills-area">
+                <div className="skills-heading">
+                  <p className="projects-eyebrow">OUR EXPERTISE</p>
+                  <h3>
+                    Skills that bring <span>ideas to life.</span>
+                  </h3>
+                  <p>
+                    Technologies and tools our team uses to create
+                    meaningful digital experiences.
                   </p>
-                )}
+                </div>
 
-                <div className="nexora-skills-note">
-                  <span></span>
-                  Skill percentages are illustrative indicators
-                  from the current project data.
+                <div className="skills-progress-grid">
+                  {skills.map((skill) => (
+                    <div className="skill-progress-card" key={skill.id}>
+                      <div className="skill-progress-info">
+                        <div>
+                          <h4>{skill.name}</h4>
+                          <span>{skill.category}</span>
+                        </div>
+                        <strong>{skill.level}%</strong>
+                      </div>
+
+                      <div className="skill-progress-track">
+                        <div
+                          className="skill-progress-fill"
+                          style={{ width: `${skill.level}%` }}
+                        ></div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
 
-            {/* EDUCATION */}
+            {/* EDUCATION TAB */}
             {activeProfileTab === 'Education' && (
               <div className="tab-content education-area">
                 <div className="education-heading">
-                  <div>
-                    <p className="projects-eyebrow">
-                      02 / EDUCATION & DEVELOPMENT
-                    </p>
-
-                    <h3>
-                      The journey behind{' '}
-                      <span>our growth.</span>
-                    </h3>
-
-                    <p>
-                      Every milestone represents curiosity,
-                      learning and the experience of building
-                      something meaningful.
-                    </p>
-                  </div>
-
-                  <div className="education-side-label">
-                    <span>LEARN</span>
-                    <span>BUILD</span>
-                    <span>GROW</span>
-                  </div>
+                  <p className="projects-eyebrow">OUR LEARNING JOURNEY</p>
+                  <h3>
+                    Education & <span>Growth.</span>
+                  </h3>
+                  <p>
+                    A continuous journey of learning, collaboration
+                    and building practical experience.
+                  </p>
                 </div>
 
                 <div className="education-timeline">
                   <article className="timeline-item">
-                    <div className="timeline-marker-wrap">
-                      <span className="timeline-marker">01</span>
-                    </div>
-
+                    <span className="timeline-marker"></span>
                     <div className="timeline-content">
-                      <div className="timeline-top">
-                        <span className="timeline-label">
-                          FOUNDATION
-                        </span>
-                        <span className="timeline-status">
-                          MILESTONE 01
-                        </span>
-                      </div>
-
+                      <span className="timeline-label">01 / FOUNDATION</span>
                       <h4>Academic Foundation</h4>
-
                       <p>
-                        Building a strong foundation in computer
-                        science, programming concepts, logical
-                        thinking and problem-solving.
+                        Building a strong foundation in computer science,
+                        programming concepts and problem-solving.
                       </p>
-
-                      <div className="timeline-tags">
-                        <span>Computer Science</span>
-                        <span>Programming</span>
-                        <span>Problem Solving</span>
-                      </div>
                     </div>
                   </article>
 
                   <article className="timeline-item">
-                    <div className="timeline-marker-wrap">
-                      <span className="timeline-marker">02</span>
-                    </div>
-
+                    <span className="timeline-marker"></span>
                     <div className="timeline-content">
-                      <div className="timeline-top">
-                        <span className="timeline-label">
-                          DEVELOPMENT
-                        </span>
-                        <span className="timeline-status">
-                          MILESTONE 02
-                        </span>
-                      </div>
-
+                      <span className="timeline-label">02 / DEVELOPMENT</span>
                       <h4>Web Development Learning</h4>
-
                       <p>
-                        Exploring frontend technologies, responsive
-                        interfaces, modern frameworks and database
-                        fundamentals through practical learning.
+                        Exploring frontend technologies, responsive design,
+                        modern frameworks and database fundamentals.
                       </p>
-
-                      <div className="timeline-tags">
-                        <span>HTML & CSS</span>
-                        <span>JavaScript</span>
-                        <span>React</span>
-                      </div>
                     </div>
                   </article>
 
                   <article className="timeline-item">
-                    <div className="timeline-marker-wrap">
-                      <span className="timeline-marker">03</span>
-                    </div>
-
+                    <span className="timeline-marker"></span>
                     <div className="timeline-content">
-                      <div className="timeline-top">
-                        <span className="timeline-label">
-                          PRACTICAL EXPERIENCE
-                        </span>
-                        <span className="timeline-status">
-                          MILESTONE 03
-                        </span>
-                      </div>
-
+                      <span className="timeline-label">
+                        03 / PRACTICAL EXPERIENCE
+                      </span>
                       <h4>Collaborative Project Development</h4>
-
                       <p>
                         Applying technical knowledge through teamwork,
-                        project workflows, interface development
-                        and creative problem-solving.
+                        real-world project workflows and creative
+                        problem-solving.
                       </p>
-
-                      <div className="timeline-tags">
-                        <span>Teamwork</span>
-                        <span>UI Development</span>
-                        <span>Project Building</span>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article className="timeline-item timeline-current">
-                    <div className="timeline-marker-wrap">
-                      <span className="timeline-marker">04</span>
-                    </div>
-
-                    <div className="timeline-content">
-                      <div className="timeline-top">
-                        <span className="timeline-label">
-                          CONTINUOUS GROWTH
-                        </span>
-                        <span className="timeline-status">
-                          CURRENT JOURNEY
-                        </span>
-                      </div>
-
-                      <h4>Learning Through Innovation</h4>
-
-                      <p>
-                        Continuing to explore new technologies,
-                        improve development practices and create
-                        better digital experiences.
-                      </p>
-
-                      <div className="timeline-tags">
-                        <span>Innovation</span>
-                        <span>Experimentation</span>
-                        <span>Growth</span>
-                      </div>
                     </div>
                   </article>
                 </div>
               </div>
             )}
 
-            {/* ACHIEVEMENTS */}
+            {/* ACHIEVEMENTS TAB */}
             {activeProfileTab === 'Awards' && (
               <div className="tab-content achievements-area">
                 <div className="education-heading">
-                  <div>
-                    <p className="projects-eyebrow">
-                      03 / OUR MILESTONES
-                    </p>
-
-                    <h3>
-                      Achievements & <span>Experience.</span>
-                    </h3>
-
-                    <p>
-                      Highlights from our learning and
-                      development journey.
-                    </p>
-                  </div>
+                  <p className="projects-eyebrow">OUR MILESTONES</p>
+                  <h3>
+                    Achievements & <span>Experience.</span>
+                  </h3>
+                  <p>
+                    Highlights from our learning and development journey.
+                  </p>
                 </div>
 
                 <div className="achievements-grid">
@@ -609,6 +382,7 @@ function App() {
             </p>
           </div>
 
+          {/* PROJECT CATEGORY FILTERS */}
           <div className="project-filters">
             {categories.map((category) => (
               <button
@@ -624,6 +398,7 @@ function App() {
             ))}
           </div>
 
+          {/* PROJECT CARDS */}
           <div className="projects-grid">
             {filteredProjects.map((project, index) => (
               <article className="project-card" key={project.id}>
@@ -669,7 +444,7 @@ function App() {
           </div>
         </section>
 
-        {/* BLOG */ }
+        {/* BLOG */}
         <section className="blog-section" id="blog">
           <div className="section-label">
             <span>03 / OUR JOURNAL</span>
@@ -677,6 +452,7 @@ function App() {
           </div>
 
           {selectedArticle ? (
+            /* SINGLE ARTICLE READER */
             <article className="article-reader">
               <button
                 type="button"
@@ -791,33 +567,8 @@ function App() {
                 </p>
               </div>
 
-              {/* BLOG SEARCH */}
-              <div className="blog-search">
-                <input
-                  type="text"
-                  placeholder="Search articles by title, topic or keyword..."
-                  value={blogSearch}
-                  onChange={(e) => setBlogSearch(e.target.value)}
-                />
-              </div>
-
-              {/* BLOG TAG FILTERS */}
-              <div className="blog-filters">
-                {blogTags.map((tag) => (
-                  <button
-                    key={tag}
-                    type="button"
-                    className={selectedTag === tag ? 'active' : ''}
-                    onClick={() => setSelectedTag(tag)}
-                  >
-                    {tag}
-                  </button>
-                ))}
-              </div>
-
-              {/* BLOG RESULTS */}
               <div className="blog-grid">
-                {filteredArticles.map((article, index) => (
+                {blogArticles.map((article, index) => (
                   <article className="blog-card" key={article.id}>
                     <div className="blog-card-top">
                       <span>{article.category}</span>
@@ -853,13 +604,6 @@ function App() {
                   </article>
                 ))}
               </div>
-
-              {/* EMPTY RESULTS */}
-              {filteredArticles.length === 0 && (
-                <p className="empty-blog">
-                  No articles found. Try another search or tag.
-                </p>
-              )}
             </>
           )}
         </section>
