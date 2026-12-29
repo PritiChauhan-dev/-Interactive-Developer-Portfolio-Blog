@@ -3368,3 +3368,670 @@ a {
     font-size: 9px;
   }
 }
+
+
+
+/* =========================================
+   NEXORA — PREMIUM PROFILE & SKILLS REDESIGN
+========================================= */
+
+/* Profile navigation tabs */
+
+.about-section .profile-tabs-section {
+  width: 100%;
+  margin-top: 58px;
+}
+
+.about-section .profile-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px;
+  background: rgba(37, 32, 57, 0.045);
+  border: 1px solid rgba(37, 32, 57, 0.10);
+  border-radius: 14px;
+}
+
+.about-section .profile-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #777183;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.28s ease;
+}
+
+.about-section .profile-tabs button span {
+  color: #a59bbd;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.about-section .profile-tabs button:hover {
+  color: #252039;
+  background: rgba(185, 167, 255, 0.13);
+}
+
+.about-section .profile-tabs button.active {
+  color: #ffffff;
+  background: #29233c;
+  border-color: #29233c;
+  box-shadow: 0 7px 18px rgba(37, 32, 57, 0.13);
+}
+
+.about-section .profile-tabs button.active span {
+  color: #c7baff;
+}
+
+/* Skills section */
+
+.about-section .nexora-skills {
+  width: 100%;
+  padding: 72px 0 38px;
+  color: #252039;
+}
+
+.nexora-skills-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 35px;
+  margin-bottom: 48px;
+}
+
+.nexora-skills-intro {
+  max-width: 720px;
+}
+
+.nexora-skills-eyebrow {
+  margin: 0 0 22px;
+  color: #9276df;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.nexora-skills-intro h3 {
+  margin: 0;
+  color: #252039;
+  font-size: clamp(38px, 5.5vw, 66px);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -3px;
+}
+
+.nexora-skills-intro h3 span {
+  color: #9477e5;
+}
+
+.nexora-skills-description {
+  max-width: 570px;
+  margin-top: 19px;
+  color: #817b8d;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.nexora-skills-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.nexora-skills-total strong {
+  color: #a58cf0;
+  font-size: 76px;
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -5px;
+}
+
+.nexora-skills-total span {
+  margin-top: 12px;
+  color: #898294;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Skill category filters */
+
+.nexora-skill-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 0 25px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid rgba(37, 32, 57, 0.12);
+}
+
+.nexora-skill-filters button {
+  min-height: 39px;
+  padding: 0 19px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #817b8d;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.nexora-skill-filters button:hover {
+  color: #7256c7;
+  background: rgba(185, 167, 255, 0.13);
+}
+
+.nexora-skill-filters button.active {
+  color: #ffffff;
+  background: #a58cf0;
+  border-color: #a58cf0;
+  box-shadow: 0 5px 14px rgba(165, 140, 240, 0.22);
+}
+
+/* Skill cards grid */
+
+.nexora-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.nexora-skill-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 28px 27px 23px;
+  border: 1px solid rgba(37, 32, 57, 0.10);
+  border-radius: 13px;
+  background: #fffdf9;
+  box-shadow: 0 5px 20px rgba(37, 32, 57, 0.035);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.nexora-skill-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #9477e5, #d0c2ff);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.nexora-skill-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(148, 119, 229, 0.45);
+  box-shadow: 0 14px 32px rgba(37, 32, 57, 0.09);
+}
+
+.nexora-skill-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Card top information */
+
+.nexora-skill-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 27px;
+}
+
+.nexora-skill-card-top > span:first-child {
+  color: #96909e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.nexora-skill-category {
+  color: #9477e5;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+/* Skill name and percentage */
+
+.nexora-skill-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.nexora-skill-info h4 {
+  margin: 0;
+  color: #252039;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.4px;
+}
+
+.nexora-skill-info strong {
+  color: #9477e5;
+  font-size: 23px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Progress indicator */
+
+.nexora-skill-track {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #eae6f0;
+}
+
+.nexora-skill-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8b6cdb, #b9a7ff, #d3c7ff);
+  box-shadow: 0 0 12px rgba(148, 119, 229, 0.25);
+  transform-origin: left;
+  animation: nexoraSkillReveal 1s ease both;
+}
+
+@keyframes nexoraSkillReveal {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Card footer */
+
+.nexora-skill-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.nexora-skill-footer span {
+  color: #9993a0;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.nexora-skill-footer span:last-child {
+  color: #9477e5;
+}
+
+/* Note and empty state */
+
+.nexora-skills-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  color: #898294;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.nexora-skills-note > span {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #a58cf0;
+  box-shadow: 0 0 10px rgba(165, 140, 240, 0.35);
+}
+
+.nexora-skills-empty {
+  padding: 30px;
+  color: #817b8d;
+  text-align: center;
+  border: 1px dashed rgba(37, 32, 57, 0.2);
+  border-radius: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 760px) {
+  .about-section .profile-tabs-section {
+    margin-top: 40px;
+  }
+
+  .nexora-skills-heading {
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .nexora-skills-total strong {
+    font-size: 56px;
+  }
+
+  .nexora-skills-intro h3 {
+    font-size: clamp(36px, 7vw, 52px);
+    letter-spacing: -2px;
+  }
+
+  .nexora-skill-card {
+    padding: 23px 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-section .profile-tabs {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    padding: 8px;
+  }
+
+  .about-section .profile-tabs button {
+    min-height: 46px;
+    padding: 0 14px;
+  }
+
+  .about-section .nexora-skills {
+    padding-top: 48px;
+  }
+
+  .nexora-skills-heading {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .nexora-skills-total {
+    align-items: flex-start;
+  }
+
+  .nexora-skills-total strong {
+    font-size: 45px;
+  }
+
+  .nexora-skills-intro h3 {
+    font-size: 39px;
+    letter-spacing: -1.7px;
+  }
+
+  .nexora-skills-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .nexora-skill-card {
+    padding: 23px 19px;
+  }
+
+  .nexora-skill-info h4 {
+    font-size: 17px;
+  }
+
+  .nexora-skill-info strong {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexora-skill-card,
+  .nexora-skill-card::before,
+  .nexora-skill-filters button,
+  .profile-tabs button,
+  .nexora-skill-fill {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   NEXORA — ACHIEVEMENTS & EXPERIENCE
+   PREMIUM MILESTONE CARDS
+========================================= */
+
+.achievements-area {
+  width: 100%;
+  margin-top: 45px;
+  padding: 48px 0 65px;
+  border-top: 1px solid rgba(37, 32, 57, 0.12);
+}
+
+/* Section heading */
+
+.achievements-area .education-heading {
+  margin-bottom: 48px;
+}
+
+.achievements-area .projects-eyebrow {
+  margin-bottom: 22px;
+  color: #a58cf0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.achievements-area .education-heading h3 {
+  max-width: 750px;
+  margin: 0;
+  color: #252039;
+  font-size: clamp(38px, 5vw, 62px);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -2.5px;
+}
+
+.achievements-area .education-heading h3 span {
+  color: #a58cf0;
+}
+
+.achievements-area .education-heading > div > p:last-child {
+  margin-top: 17px;
+  color: #817b8d;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Cards layout */
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* Individual card */
+
+.achievement-card {
+  position: relative;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: 30px 27px;
+  border: 1px solid rgba(37, 32, 57, 0.12);
+  border-radius: 13px;
+  background: #fffdf9;
+  box-shadow: 0 7px 25px rgba(37, 32, 57, 0.035);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Lavender top line */
+
+.achievement-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #9273df, #d1c2ff);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+/* Decorative number */
+
+.achievement-card::after {
+  content: "";
+  position: absolute;
+  right: 15px;
+  top: 30px;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(185, 167, 255, 0.16),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.achievement-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(148, 119, 229, 0.45);
+  box-shadow: 0 17px 38px rgba(37, 32, 57, 0.09);
+}
+
+.achievement-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Category / number */
+
+.achievement-card > span {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 29px;
+  margin-bottom: 28px;
+  padding: 0 11px;
+  border: 1px solid rgba(148, 119, 229, 0.25);
+  border-radius: 5px;
+  background: rgba(185, 167, 255, 0.12);
+  color: #896bda;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+}
+
+/* Card title */
+
+.achievement-card h4 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 13px;
+  color: #252039;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+}
+
+/* Description */
+
+.achievement-card p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #817b8d;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* Card hover title */
+
+.achievement-card:hover h4 {
+  color: #8062cf;
+  transition: color 0.3s ease;
+}
+
+/* Tablet */
+
+@media (max-width: 950px) {
+  .achievements-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .achievement-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .achievements-area {
+    margin-top: 30px;
+    padding: 38px 0 45px;
+  }
+
+  .achievements-area .education-heading {
+    margin-bottom: 30px;
+  }
+
+  .achievements-area .education-heading h3 {
+    font-size: 37px;
+    letter-spacing: -1.5px;
+  }
+
+  .achievements-area .education-heading > div > p:last-child {
+    font-size: 12px;
+  }
+
+  .achievements-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .achievement-card,
+  .achievement-card:last-child {
+    grid-column: auto;
+    min-height: 220px;
+    padding: 25px 22px;
+  }
+
+  .achievement-card h4 {
+    font-size: 19px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .achievement-card,
+  .achievement-card::before,
+  .achievement-card h4 {
+    transition: none !important;
+  }
+}
