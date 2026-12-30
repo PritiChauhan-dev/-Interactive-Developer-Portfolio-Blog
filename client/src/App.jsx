@@ -11,6 +11,34 @@ function App() {
   const [selectedProject, setSelectedProject] = useState(null)
   const [selectedArticle, setSelectedArticle] = useState(null)
   const [activeProfileTab, setActiveProfileTab] = useState('Skills')
+  const [blogSearch, setBlogSearch] = useState('')
+  const [selectedTag, setSelectedTag] = useState('All')
+
+  // BLOG TAGS
+  const blogTags = [
+    'All',
+    ...new Set(blogArticles.flatMap((article) => article.tags || []))
+  ]
+
+  // BLOG SEARCH AND TAG FILTERING
+  const filteredArticles = blogArticles.filter((article) => {
+    const searchText = blogSearch.toLowerCase()
+
+    const matchesSearch =
+      article.title.toLowerCase().includes(searchText) ||
+      (article.excerpt || '').toLowerCase().includes(searchText) ||
+      (article.content || '').toLowerCase().includes(searchText) ||
+      (article.category || '').toLowerCase().includes(searchText) ||
+      (article.tags || []).some((tag) =>
+        tag.toLowerCase().includes(searchText)
+      )
+
+    const matchesTag =
+      selectedTag === 'All' ||
+      (article.tags || []).includes(selectedTag)
+
+    return matchesSearch && matchesTag
+  })
 
   const categories = [
     'All',
@@ -567,8 +595,33 @@ function App() {
                 </p>
               </div>
 
+              {/* BLOG SEARCH */}
+              <div className="blog-search">
+                <input
+                  type="text"
+                  placeholder="Search articles, topics or keywords..."
+                  value={blogSearch}
+                  onChange={(event) => setBlogSearch(event.target.value)}
+                />
+              </div>
+
+              {/* BLOG TAG FILTERS */}
+              <div className="blog-filters">
+                {blogTags.map((tag) => (
+                  <button
+                    key={tag}
+                    type="button"
+                    className={selectedTag === tag ? 'active' : ''}
+                    onClick={() => setSelectedTag(tag)}
+                  >
+                    {tag}
+                  </button>
+                ))}
+              </div>
+
+              {/* FILTERED BLOG ARTICLES */}
               <div className="blog-grid">
-                {blogArticles.map((article, index) => (
+                {filteredArticles.map((article, index) => (
                   <article className="blog-card" key={article.id}>
                     <div className="blog-card-top">
                       <span>{article.category}</span>
@@ -603,7 +656,14 @@ function App() {
                     </div>
                   </article>
                 ))}
+
+                {filteredArticles.length === 0 && (
+                  <p className="empty-projects">
+                    No articles found. Try another search or tag.
+                  </p>
+                )}
               </div>
+
             </>
           )}
         </section>
@@ -689,73 +749,75 @@ function App() {
         </section>
 
         {/* PROJECT DETAILS MODAL */}
-        {selectedProject && (
-          <div
-            className="project-modal-overlay"
-            onClick={() => setSelectedProject(null)}
-          >
+        {
+          selectedProject && (
             <div
-              className="project-modal"
-              onClick={(event) => event.stopPropagation()}
+              className="project-modal-overlay"
+              onClick={() => setSelectedProject(null)}
             >
-              <button
-                type="button"
-                className="modal-close"
-                onClick={() => setSelectedProject(null)}
-                aria-label="Close project details"
+              <div
+                className="project-modal"
+                onClick={(event) => event.stopPropagation()}
               >
-                ×
-              </button>
+                <button
+                  type="button"
+                  className="modal-close"
+                  onClick={() => setSelectedProject(null)}
+                  aria-label="Close project details"
+                >
+                  ×
+                </button>
 
-              <span className="project-category">
-                {selectedProject.category}
-              </span>
+                <span className="project-category">
+                  {selectedProject.category}
+                </span>
 
-              <h2>{selectedProject.title}</h2>
+                <h2>{selectedProject.title}</h2>
 
-              <p>{selectedProject.description}</p>
+                <p>{selectedProject.description}</p>
 
-              <div className="modal-architecture">
-                <h3>Project Architecture</h3>
+                <div className="modal-architecture">
+                  <h3>Project Architecture</h3>
 
-                <p>
-                  <strong>Frontend:</strong>{' '}
-                  {selectedProject.architecture?.frontend || 'Not specified'}
-                </p>
+                  <p>
+                    <strong>Frontend:</strong>{' '}
+                    {selectedProject.architecture?.frontend || 'Not specified'}
+                  </p>
 
-                <p>
-                  <strong>Backend:</strong>{' '}
-                  {selectedProject.architecture?.backend || 'Not specified'}
-                </p>
+                  <p>
+                    <strong>Backend:</strong>{' '}
+                    {selectedProject.architecture?.backend || 'Not specified'}
+                  </p>
 
-                <p>
-                  <strong>Database:</strong>{' '}
-                  {selectedProject.architecture?.database || 'Not specified'}
-                </p>
+                  <p>
+                    <strong>Database:</strong>{' '}
+                    {selectedProject.architecture?.database || 'Not specified'}
+                  </p>
+                </div>
+
+                <div className="modal-features">
+                  <h3>Key Features</h3>
+
+                  <ul>
+                    {(selectedProject.architecture?.features || []).map(
+                      (feature, index) => (
+                        <li key={index}>{feature}</li>
+                      )
+                    )}
+                  </ul>
+                </div>
+
+                <button
+                  type="button"
+                  className="project-details-btn"
+                  onClick={() => setSelectedProject(null)}
+                >
+                  Close Details
+                </button>
               </div>
-
-              <div className="modal-features">
-                <h3>Key Features</h3>
-
-                <ul>
-                  {(selectedProject.architecture?.features || []).map(
-                    (feature, index) => (
-                      <li key={index}>{feature}</li>
-                    )
-                  )}
-                </ul>
-              </div>
-
-              <button
-                type="button"
-                className="project-details-btn"
-                onClick={() => setSelectedProject(null)}
-              >
-                Close Details
-              </button>
             </div>
-          </div>
-        )}
+          )
+        }
       </main>
 
       {/* FOOTER */}
