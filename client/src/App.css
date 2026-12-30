@@ -1,4 +1,4 @@
-/* =====================================
+﻿/* =====================================
    NEXORA - PREMIUM PORTFOLIO
 ===================================== */
 
@@ -5187,4 +5187,123 @@ select:focus {
 .project-description {
   color: #BDB6C9;
   line-height: 1.8;
+}/* BLOG SEARCH */
+.blog-search {
+  width: 100%;
+  max-width: 520px;
+  margin: 28px auto 38px;
+  position: relative;
+}
+
+.blog-search input {
+  width: 100%;
+  height: 56px;
+  padding: 0 22px 0 52px;
+  border: 1px solid rgba(104, 67, 49, 0.18);
+  border-radius: 14px;
+  outline: none;
+  background: #fbf7f0;
+  color: #241b17;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 18px rgba(36, 27, 23, 0.04);
+}
+
+.blog-search input::placeholder {
+  color: #9b8d82;
+  font-weight: 400;
+}
+
+.blog-search input:focus {
+  border-color: #c99a52;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(201, 154, 82, 0.12),
+              0 10px 25px rgba(36, 27, 23, 0.07);
+  transform: translateY(-2px);
+}
+
+.blog-search::before {
+  content: "⌕";
+  position: absolute;
+  left: 19px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 27px;
+  color: #9b7657;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .blog-search {
+    max-width: 100%;
+    margin: 20px auto 28px;
+  }
+
+  .blog-search input {
+    height: 50px;
+    font-size: 13px;
+    padding-left: 46px;
+  }
+}/* BLOG FILTER BUTTONS */
+.blog-filters {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px auto 35px;
+  width: 100%;
+}
+
+.blog-filters button {
+  padding: 11px 22px;
+  border: 1px solid rgba(104, 67, 49, 0.2);
+  border-radius: 30px;
+  background: #fbf7f0;
+  color: #684331;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.blog-filters button:hover {
+  background: #684331;
+  color: #fbf7f0;
+  border-color: #684331;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(104, 67, 49, 0.15);
+}
+
+/* ACTIVE FILTER */
+.blog-filters button.active {
+  background: #241b17;
+  color: #c99a52;
+  border-color: #241b17;
+  box-shadow: 0 5px 15px rgba(36, 27, 23, 0.15);
+}
+
+/* ACTIVE HOVER */
+.blog-filters button.active:hover {
+  background: #684331;
+  color: #ffffff;
+  border-color: #684331;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+  .blog-filters {
+    gap: 9px;
+    justify-content: flex-start;
+  }
+
+  .blog-filters button {
+    padding: 9px 16px;
+    font-size: 12px;
+  }
 }
