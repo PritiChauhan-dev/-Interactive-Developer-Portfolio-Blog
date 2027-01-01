@@ -4,7 +4,7 @@ import './App.css'
 import projects from './data/projects'
 import skills from './data/skills'
 import blogArticles from './data/blogArticles'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 function App() {
   // MAIN WEBSITE STATES
@@ -15,18 +15,21 @@ function App() {
   const [blogSearch, setBlogSearch] = useState('')
   const [selectedTag, setSelectedTag] = useState('All')
 
+  // BLOG ARTICLES STATE
+  const [articles, setArticles] = useState(blogArticles)
+
   // BLOG TAGS
   const blogTags = [
     'All',
-    ...new Set(blogArticles.flatMap((article) => article.tags || []))
+    ...new Set(articles.flatMap((article) => article.tags || []))
   ]
 
   // BLOG SEARCH AND TAG FILTERING
-  const filteredArticles = blogArticles.filter((article) => {
+  const filteredArticles = articles.filter((article) => {
     const searchText = blogSearch.toLowerCase()
 
     const matchesSearch =
-      article.title.toLowerCase().includes(searchText) ||
+      (article.title || '').toLowerCase().includes(searchText) ||
       (article.excerpt || '').toLowerCase().includes(searchText) ||
       (article.content || '').toLowerCase().includes(searchText) ||
       (article.category || '').toLowerCase().includes(searchText) ||
@@ -41,7 +44,6 @@ function App() {
     return matchesSearch && matchesTag
   })
 
-
   // CONTACT FORM STATES
   const [contactForm, setContactForm] = useState({
     name: '',
@@ -52,7 +54,6 @@ function App() {
   const [contactFeedback, setContactFeedback] = useState('')
 
   // ADMIN STUDIO STATES
-  const [articles, setArticles] = useState(blogArticles)
   const [showAdmin, setShowAdmin] = useState(false)
   const [previewMode, setPreviewMode] = useState(false)
 
@@ -77,7 +78,35 @@ function App() {
     'Career & Learning',
     'Innovation'
   ]
-  
+
+  // FETCH PUBLISHED BLOG ARTICLES FROM THE BACKEND
+  useEffect(() => {
+    const fetchArticles = async () => {
+      try {
+        const response = await fetch('http://localhost:5000/api/blogs')
+        const data = await response.json()
+
+        if (!response.ok) {
+          throw new Error(data.message || 'Failed to fetch blog articles.')
+        }
+
+        if (Array.isArray(data)) {
+          const formattedArticles = data.map((article) => ({
+            ...article,
+            date: article.createdAt
+              ? new Date(article.createdAt).toISOString().slice(0, 10)
+              : article.date
+          }))
+
+          setArticles(formattedArticles)
+        }
+      } catch (error) {
+        console.error('Error fetching blog articles:', error)
+      }
+    }
+
+    fetchArticles()
+  }, [])
 
   // UPDATE ARTICLE FORM
   const updateArticleField = (field, value) => {
@@ -114,7 +143,7 @@ function App() {
   }
 
   // SAVE DRAFT / PUBLISH ARTICLE
-  const handleArticleSave = (status) => {
+  const handleArticleSave = async (status) => {
     const {
       title,
       category,
@@ -145,37 +174,66 @@ function App() {
     const words = content.trim().split(/\s+/).filter(Boolean)
 
     const newArticle = {
-      id: `nexora-${Date.now()}`,
       title: title.trim(),
       category,
-      excerpt: excerpt.trim() || content.trim().slice(0, 150),
+      excerpt: excerpt.trim(),
       content: content.trim(),
       coverUrl: coverUrl.trim(),
       author: 'NEXORA Team',
-      date: new Date().toISOString().slice(0, 10),
       readTime: `${Math.max(1, Math.ceil(words.length / 200))} min read`,
       tags: [category, 'NEXORA'],
       status
     }
 
-    setArticles((previous) => [newArticle, ...previous])
+    try {
+      const response = await fetch('http://localhost:5000/api/blogs', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(newArticle)
+      })
 
-    setAdminMessage({
-      type: 'success',
-      text: status === 'published'
-        ? 'Your article has been published in the NEXORA Journal.'
-        : 'Your article has been saved as a draft.'
-    })
+      const data = await response.json()
 
-    setArticleForm({
-      title: '',
-      category: 'Web Development',
-      coverUrl: '',
-      excerpt: '',
-      content: ''
-    })
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to save article.')
+      }
 
-    setPreviewMode(false)
+      const savedArticle = {
+        ...data.blog,
+        date: data.blog?.createdAt
+          ? new Date(data.blog.createdAt).toISOString().slice(0, 10)
+          : new Date().toISOString().slice(0, 10)
+      }
+
+      setArticles((previous) => [savedArticle, ...previous])
+
+      setAdminMessage({
+        type: 'success',
+        text: status === 'published'
+          ? 'Your article has been published successfully!'
+          : 'Your draft has been saved successfully!'
+      })
+
+      setArticleForm({
+        title: '',
+        category: 'Web Development',
+        coverUrl: '',
+        excerpt: '',
+        content: ''
+      })
+
+      setPreviewMode(false)
+
+    } catch (error) {
+      console.error('Error saving article:', error)
+
+      setAdminMessage({
+        type: 'error',
+        text: error.message || 'Unable to save article. Please try again.'
+      })
+    }
   }
 
   // PROJECT FILTERS
@@ -188,8 +246,8 @@ function App() {
     selectedCategory === 'All'
       ? projects
       : projects.filter(
-          (project) => project.category === selectedCategory
-        )
+        (project) => project.category === selectedCategory
+      )
 
   // ARTICLE DATE FORMAT
   const formatArticleDate = (date) => {
@@ -245,26 +303,26 @@ function App() {
           {showAdmin ? 'Close Editor' : 'Admin Studio'} ↗
         </button>
         <button
-  type="button"
-  className="theme-toggle"
-  onClick={() => {
-    const nextTheme =
-      document.documentElement.dataset.theme === 'light'
-        ? 'dark'
-        : 'light'
+          type="button"
+          className="theme-toggle"
+          onClick={() => {
+            const nextTheme =
+              document.documentElement.dataset.theme === 'light'
+                ? 'dark'
+                : 'light'
 
-    document.documentElement.dataset.theme = nextTheme
-    localStorage.setItem('nexora-theme', nextTheme)
-  }}
-  aria-label="Toggle color theme"
->
-  <span className="theme-toggle-icon">
-    {document.documentElement.dataset.theme === 'light' ? '☾' : '☀'}
-  </span>
-  <span className="theme-toggle-label">
-    Change Theme
-  </span>
-</button>
+            document.documentElement.dataset.theme = nextTheme
+            localStorage.setItem('nexora-theme', nextTheme)
+          }}
+          aria-label="Toggle color theme"
+        >
+          <span className="theme-toggle-icon">
+            {document.documentElement.dataset.theme === 'light' ? '☾' : '☀'}
+          </span>
+          <span className="theme-toggle-label">
+            Change Theme
+          </span>
+        </button>
       </header>
 
       <main>
@@ -855,14 +913,16 @@ function App() {
               </div>
 
               {/* FILTERED BLOG ARTICLES */}
+
+
+              {/* FILTERED BLOG ARTICLES */}
               <div className="blog-grid">
-                {articles
+                {filteredArticles
                   .filter((article) => article.status !== 'draft')
                   .map((article, index) => (
-                    <article className="blog-card" key={article.id}>
+                    <article className="blog-card" key={article._id || article.id}>
                       <div className="blog-card-top">
                         <span>{article.category}</span>
-
                         <span className="blog-number">
                           {String(index + 1).padStart(2, '0')}
                         </span>
@@ -874,16 +934,13 @@ function App() {
                       </div>
 
                       <div className="blog-card-footer">
-                        <span>
-                          {article.readTime || '3 min read'}
-                        </span>
+                        <span>{article.readTime || '3 min read'}</span>
 
                         <button
                           type="button"
                           className="blog-read-btn"
                           onClick={() => {
                             setSelectedArticle(article)
-
                             document.getElementById('blog')?.scrollIntoView({
                               behavior: 'smooth'
                             })
@@ -896,256 +953,255 @@ function App() {
                     </article>
                   ))}
 
-                {articles.filter(
+                {filteredArticles.filter(
                   (article) => article.status !== 'draft'
                 ).length === 0 && (
-                  <p className="empty-projects">
-                    No published articles yet. Create your first article
-                    from Admin Studio.
-                  </p>
-                )}
+                    <p className="empty-projects">
+                      No articles found. Try another search or tag.
+                    </p>
+                  )}
               </div>
-
             </>
           )}
         </section>
 
         {/* DAY 14 — ADMIN STUDIO */}
-        {showAdmin && (
-          <section className="admin-editor-section" id="admin-editor">
-            <div className="section-label">
-              <span>05 / ADMIN WORKSPACE</span>
-              <span>NEXORA JOURNAL MANAGEMENT</span>
-            </div>
-
-            <div className="admin-editor-heading">
-              <div>
-                <p className="admin-eyebrow">
-                  CONTENT MANAGEMENT / 2026
-                </p>
-
-                <h2>
-                  Create something <span>worth reading.</span>
-                </h2>
-
-                <p>
-                  Write, preview and prepare your next story for the
-                  NEXORA Journal.
-                </p>
+        {
+          showAdmin && (
+            <section className="admin-editor-section" id="admin-editor">
+              <div className="section-label">
+                <span>05 / ADMIN WORKSPACE</span>
+                <span>NEXORA JOURNAL MANAGEMENT</span>
               </div>
 
-              <div className="admin-status">
-                <span className="admin-status-dot"></span>
-                EDITOR WORKSPACE
-              </div>
-            </div>
+              <div className="admin-editor-heading">
+                <div>
+                  <p className="admin-eyebrow">
+                    CONTENT MANAGEMENT / 2026
+                  </p>
 
-            <div className="admin-editor-layout">
-              {/* ARTICLE FORM */}
-              <form
-                className="admin-form"
-                onSubmit={(event) => event.preventDefault()}
-              >
-                <div className="admin-form-top">
-                  <span>01 / ARTICLE DETAILS</span>
-                  <span>CONTENT EDITOR</span>
+                  <h2>
+                    Create something <span>worth reading.</span>
+                  </h2>
+
+                  <p>
+                    Write, preview and prepare your next story for the
+                    NEXORA Journal.
+                  </p>
                 </div>
 
-                <label htmlFor="article-title">
-                  Article title
-                </label>
+                <div className="admin-status">
+                  <span className="admin-status-dot"></span>
+                  EDITOR WORKSPACE
+                </div>
+              </div>
 
-                <input
-                  id="article-title"
-                  type="text"
-                  placeholder="Enter an engaging article title..."
-                  value={articleForm.title}
-                  onChange={(event) =>
-                    updateArticleField('title', event.target.value)
-                  }
-                />
-
-                <label htmlFor="article-category">
-                  Category
-                </label>
-
-                <select
-                  id="article-category"
-                  value={articleForm.category}
-                  onChange={(event) =>
-                    updateArticleField('category', event.target.value)
-                  }
+              <div className="admin-editor-layout">
+                {/* ARTICLE FORM */}
+                <form
+                  className="admin-form"
+                  onSubmit={(event) => event.preventDefault()}
                 >
-                  {articleCategories.map((category) => (
-                    <option key={category} value={category}>
-                      {category}
-                    </option>
-                  ))}
-                </select>
-
-                <label htmlFor="article-cover">
-                  Cover image URL
-                </label>
-
-                <input
-                  id="article-cover"
-                  type="url"
-                  placeholder="https://example.com/image.jpg"
-                  value={articleForm.coverUrl}
-                  onChange={(event) =>
-                    updateArticleField('coverUrl', event.target.value)
-                  }
-                />
-
-                {articleForm.coverUrl.trim() && (
-                  <div className="admin-cover-preview">
-                    <img
-                      src={articleForm.coverUrl}
-                      alt="Article cover preview"
-                      onError={(event) => {
-                        event.currentTarget.style.display = 'none'
-                      }}
-                    />
+                  <div className="admin-form-top">
+                    <span>01 / ARTICLE DETAILS</span>
+                    <span>CONTENT EDITOR</span>
                   </div>
-                )}
 
-                <label htmlFor="article-excerpt">
-                  Short description
-                </label>
+                  <label htmlFor="article-title">
+                    Article title
+                  </label>
 
-                <textarea
-                  id="article-excerpt"
-                  rows="3"
-                  placeholder="Write a short introduction for your article..."
-                  value={articleForm.excerpt}
-                  onChange={(event) =>
-                    updateArticleField('excerpt', event.target.value)
-                  }
-                />
+                  <input
+                    id="article-title"
+                    type="text"
+                    placeholder="Enter an engaging article title..."
+                    value={articleForm.title}
+                    onChange={(event) =>
+                      updateArticleField('title', event.target.value)
+                    }
+                  />
 
-                <label htmlFor="article-content">
-                  Article content
-                </label>
+                  <label htmlFor="article-category">
+                    Category
+                  </label>
 
-                <textarea
-                  id="article-content"
-                  className="admin-content-input"
-                  rows="13"
-                  placeholder={'Start writing your article here...\n\nUse ## Heading on a separate line to create a section heading.'}
-                  value={articleForm.content}
-                  onChange={(event) =>
-                    updateArticleField('content', event.target.value)
-                  }
-                />
+                  <select
+                    id="article-category"
+                    value={articleForm.category}
+                    onChange={(event) =>
+                      updateArticleField('category', event.target.value)
+                    }
+                  >
+                    {articleCategories.map((category) => (
+                      <option key={category} value={category}>
+                        {category}
+                      </option>
+                    ))}
+                  </select>
 
-                <div className="admin-editor-count">
-                  <span>
-                    {articleForm.content.trim()
-                      ? articleForm.content.trim().split(/\s+/).filter(Boolean).length
-                      : 0} WORDS
+                  <label htmlFor="article-cover">
+                    Cover image URL
+                  </label>
+
+                  <input
+                    id="article-cover"
+                    type="url"
+                    placeholder="https://example.com/image.jpg"
+                    value={articleForm.coverUrl}
+                    onChange={(event) =>
+                      updateArticleField('coverUrl', event.target.value)
+                    }
+                  />
+
+                  {articleForm.coverUrl.trim() && (
+                    <div className="admin-cover-preview">
+                      <img
+                        src={articleForm.coverUrl}
+                        alt="Article cover preview"
+                        onError={(event) => {
+                          event.currentTarget.style.display = 'none'
+                        }}
+                      />
+                    </div>
+                  )}
+
+                  <label htmlFor="article-excerpt">
+                    Short description
+                  </label>
+
+                  <textarea
+                    id="article-excerpt"
+                    rows="3"
+                    placeholder="Write a short introduction for your article..."
+                    value={articleForm.excerpt}
+                    onChange={(event) =>
+                      updateArticleField('excerpt', event.target.value)
+                    }
+                  />
+
+                  <label htmlFor="article-content">
+                    Article content
+                  </label>
+
+                  <textarea
+                    id="article-content"
+                    className="admin-content-input"
+                    rows="13"
+                    placeholder={'Start writing your article here...\n\nUse ## Heading on a separate line to create a section heading.'}
+                    value={articleForm.content}
+                    onChange={(event) =>
+                      updateArticleField('content', event.target.value)
+                    }
+                  />
+
+                  <div className="admin-editor-count">
+                    <span>
+                      {articleForm.content.trim()
+                        ? articleForm.content.trim().split(/\s+/).filter(Boolean).length
+                        : 0} WORDS
+                    </span>
+
+                    <span>
+                      ~{Math.max(
+                        1,
+                        Math.ceil(
+                          articleForm.content.trim().split(/\s+/).filter(Boolean).length / 200
+                        )
+                      )} MIN READ
+                    </span>
+                  </div>
+
+                  {adminMessage.text && (
+                    <div
+                      className={`admin-feedback ${adminMessage.type}`}
+                      role="status"
+                      aria-live="polite"
+                    >
+                      {adminMessage.text}
+                    </div>
+                  )}
+
+                  <div className="admin-actions">
+                    <button
+                      type="button"
+                      className="admin-preview-btn"
+                      onClick={() => setPreviewMode((previous) => !previous)}
+                    >
+                      {previewMode ? 'Close Preview' : 'Preview Article'}
+                    </button>
+
+                    <button
+                      type="button"
+                      className="admin-draft-btn"
+                      onClick={() => handleArticleSave('draft')}
+                    >
+                      Save Draft
+                    </button>
+
+                    <button
+                      type="button"
+                      className="admin-publish-btn"
+                      onClick={() => handleArticleSave('published')}
+                    >
+                      Publish Article ↗
+                    </button>
+                  </div>
+                </form>
+
+                {/* LIVE ARTICLE PREVIEW */}
+                <aside className="admin-preview-panel">
+                  <div className="admin-preview-top">
+                    <span>02 / LIVE PREVIEW</span>
+                    <span>JOURNAL VIEW</span>
+                  </div>
+
+                  {previewMode && (
+                    <div className="admin-preview-live">
+                      <span className="admin-live-dot"></span>
+                      LIVE PREVIEW
+                    </div>
+                  )}
+
+                  {articleForm.coverUrl.trim() && (
+                    <div className="admin-preview-image">
+                      <img
+                        src={articleForm.coverUrl}
+                        alt="Article preview cover"
+                        onError={(event) => {
+                          event.currentTarget.style.display = 'none'
+                        }}
+                      />
+                    </div>
+                  )}
+
+                  <span className="admin-preview-category">
+                    {articleForm.category || 'ARTICLE CATEGORY'}
                   </span>
 
-                  <span>
-                    ~{Math.max(
-                      1,
-                      Math.ceil(
-                        articleForm.content.trim().split(/\s+/).filter(Boolean).length / 200
-                      )
-                    )} MIN READ
-                  </span>
-                </div>
+                  <h3>
+                    {articleForm.title ||
+                      'Your article title will appear here.'}
+                  </h3>
 
-                {adminMessage.text && (
-                  <div
-                    className={`admin-feedback ${adminMessage.type}`}
-                    role="status"
-                    aria-live="polite"
-                  >
-                    {adminMessage.text}
+                  <p className="admin-preview-excerpt">
+                    {articleForm.excerpt ||
+                      'Your article introduction will appear here as you write.'}
+                  </p>
+
+                  <div className="admin-preview-divider"></div>
+
+                  <div className="admin-preview-author">
+                    <span className="admin-author-avatar">N</span>
+
+                    <div>
+                      <strong>NEXORA Team</strong>
+                      <span>Journal Contributor</span>
+                    </div>
                   </div>
-                )}
 
-                <div className="admin-actions">
-                  <button
-                    type="button"
-                    className="admin-preview-btn"
-                    onClick={() => setPreviewMode((previous) => !previous)}
-                  >
-                    {previewMode ? 'Close Preview' : 'Preview Article'}
-                  </button>
-
-                  <button
-                    type="button"
-                    className="admin-draft-btn"
-                    onClick={() => handleArticleSave('draft')}
-                  >
-                    Save Draft
-                  </button>
-
-                  <button
-                    type="button"
-                    className="admin-publish-btn"
-                    onClick={() => handleArticleSave('published')}
-                  >
-                    Publish Article ↗
-                  </button>
-                </div>
-              </form>
-
-              {/* LIVE ARTICLE PREVIEW */}
-              <aside className="admin-preview-panel">
-                <div className="admin-preview-top">
-                  <span>02 / LIVE PREVIEW</span>
-                  <span>JOURNAL VIEW</span>
-                </div>
-
-                {previewMode && (
-                  <div className="admin-preview-live">
-                    <span className="admin-live-dot"></span>
-                    LIVE PREVIEW
-                  </div>
-                )}
-
-                {articleForm.coverUrl.trim() && (
-                  <div className="admin-preview-image">
-                    <img
-                      src={articleForm.coverUrl}
-                      alt="Article preview cover"
-                      onError={(event) => {
-                        event.currentTarget.style.display = 'none'
-                      }}
-                    />
-                  </div>
-                )}
-
-                <span className="admin-preview-category">
-                  {articleForm.category || 'ARTICLE CATEGORY'}
-                </span>
-
-                <h3>
-                  {articleForm.title ||
-                    'Your article title will appear here.'}
-                </h3>
-
-                <p className="admin-preview-excerpt">
-                  {articleForm.excerpt ||
-                    'Your article introduction will appear here as you write.'}
-                </p>
-
-                <div className="admin-preview-divider"></div>
-
-                <div className="admin-preview-author">
-                  <span className="admin-author-avatar">N</span>
-
-                  <div>
-                    <strong>NEXORA Team</strong>
-                    <span>Journal Contributor</span>
-                  </div>
-                </div>
-
-                <div className="admin-preview-content">
-                  {articleForm.content
-                    ? articleForm.content
+                  <div className="admin-preview-content">
+                    {articleForm.content
+                      ? articleForm.content
                         .split('\n\n')
                         .filter(Boolean)
                         .map((paragraph, index) =>
@@ -1157,21 +1213,22 @@ function App() {
                             <p key={index}>{paragraph}</p>
                           )
                         )
-                    : (
-                      <p>
-                        Your article content preview will appear here.
-                      </p>
-                    )}
-                </div>
+                      : (
+                        <p>
+                          Your article content preview will appear here.
+                        </p>
+                      )}
+                  </div>
 
-                <div className="admin-preview-footer">
-                  <span>END OF PREVIEW</span>
-                  <span>NEXORA / JOURNAL</span>
-                </div>
-              </aside>
-            </div>
-          </section>
-        )}
+                  <div className="admin-preview-footer">
+                    <span>END OF PREVIEW</span>
+                    <span>NEXORA / JOURNAL</span>
+                  </div>
+                </aside>
+              </div>
+            </section>
+          )
+        }
 
         {/* DAY 15 — HIRE ME / CONTACT */}
         <section className="hire-contact-section" id="contact">
@@ -1413,13 +1470,13 @@ function App() {
             </div>
           )
         }
-      </main>
+      </main >
 
       {/* FOOTER */}
-      <footer className="site-footer">
+      < footer className="site-footer" >
         <span>© 2026 NEXORA. ALL RIGHTS RESERVED.</span>
         <span>IDEAS. CODE. EXPERIENCES.</span>
-      </footer>
+      </footer >
     </>
   )
 }
